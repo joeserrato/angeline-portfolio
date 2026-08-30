@@ -1,0 +1,13 @@
+# Environment & Private Secrets (NEVER PUSHED TO GITHUB)
+js/secrets.js
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

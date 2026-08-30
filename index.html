@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>Angeline Serrato | Systems & Software Developer | Computer Engineering</title>
+  <meta name="description"
+    content="Portfolio of Angeline Serrato - Computer Engineering student at DLSU-D, Systems & Software Developer specializing in Embedded Systems, Cloud Infrastructure, and Enterprise Networking." />
+  <meta name="keywords"
+    content="Angeline Serrato, Systems Developer, Software Developer, Computer Engineer, Embedded Systems, PIC Microcontroller, Cisco CCNA, Windows Server, Azure, PHP, C++, DLSU-D" />
+  <meta name="author" content="Angeline Serrato" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Angeline Serrato | Systems & Software Developer" />
+  <meta property="og:description"
+    content="Explore projects, skills, certifications, and AI assistant of Angeline Serrato." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+
+  <!-- EmailJS SDK (Optional for direct sending) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Ambient Particle Canvas & Background Glows -->
+  <canvas id="ambient-canvas"></canvas>
+  <div class="bg-mesh-glow glow-1"></div>
+  <div class="bg-mesh-glow glow-2"></div>
+  <div class="bg-mesh-glow glow-3"></div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" id="brand-logo-link">
+        <div class="brand-badge">AS</div>
+        <span>ANGELINE<span class="gradient-text">.DEV</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="desktop-nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn btn-outline-cyan btn-sm"
+          onclick="openAngelBot('Tell me about Angeline Serrato\'s top projects!')" id="nav-ask-ai-btn">
+          <i class="fa-solid fa-robot"></i> Ask AI
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm" id="nav-hire-btn">
+          <i class="fa-solid fa-envelope"></i> Hire Me
+        </a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle navigation menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#hero" class="mobile-menu-link">Home</a>
+    <a href="#about" class="mobile-menu-link">About</a>
+    <a href="#skills" class="mobile-menu-link">Skills</a>
+    <a href="#projects" class="mobile-menu-link">Projects</a>
+    <a href="#certifications" class="mobile-menu-link">Certifications</a>
+    <a href="#education" class="mobile-menu-link">Education</a>
+    <a href="#contact" class="mobile-menu-link">Contact</a>
+    <button class="btn btn-primary" onclick="openAngelBot()" style="margin-top: 1rem;">
+      <i class="fa-solid fa-robot"></i> Open AI Assistant
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge-container">
+            <span class="pulse-dot"></span>
+            <span>Available for Opportunities & Internships</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Angeline Serrato</span>
+          </h1>
+
+          <div class="hero-roles">
+            <span class="mono-text">> </span>
+            <span class="typing-text" id="typing-role">Systems & Software Developer</span>
+          </div>
+
+          <p class="hero-bio">
+            Computer Engineering student at <strong>De La Salle University – Dasmariñas</strong> with a strong focus on
+            full-stack web applications, embedded microcontrollers (PIC/MPLAB), enterprise networking (Cisco CCNA), and
+            Windows Server / Azure cloud infrastructure.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="hero-contact-cta">
+              <i class="fa-solid fa-paper-plane"></i> Send Email
+            </a>
+            <button class="btn btn-secondary" onclick="openAngelBot()" id="hero-ai-cta">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Ask AI Assistant
+            </button>
+            <a href="#projects" class="btn btn-outline-cyan" id="hero-projects-cta">
+              <i class="fa-solid fa-code"></i> View Projects
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h4>9+</h4>
+              <p>Completed Projects</p>
+            </div>
+            <div class="stat-item">
+              <h4>6</h4>
+              <p>Certifications</p>
+            </div>
+            <div class="stat-item">
+              <h4>DLSU-D</h4>
+              <p>BS Computer Eng.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal Showcase Box -->
+        <div class="hero-visual">
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="t-dot dot-red"></span>
+                <span class="t-dot dot-yellow"></span>
+                <span class="t-dot dot-green"></span>
+              </div>
+              <div class="terminal-title">angeline@developer-station:~</div>
+              <div style="font-size: 0.8rem; color: #64748b;"><i class="fa-solid fa-terminal"></i></div>
+            </div>
+            <div class="terminal-body">
+              <div class="term-line">
+                <span class="term-prompt">$</span> <span class="term-cmd">cat profile.json</span>
+              </div>
+              <div class="term-output">
+                {<br>
+                &nbsp;&nbsp;<span class="term-key">"name"</span>: <span class="term-val">"Angeline Serrato"</span>,<br>
+                &nbsp;&nbsp;<span class="term-key">"role"</span>: <span class="term-val">"Systems &
+                  Developer"</span>,<br>
+                &nbsp;&nbsp;<span class="term-key">"university"</span>: <span class="term-val">"DLSU -
+                  Dasmariñas"</span>,<br>
+                &nbsp;&nbsp;<span class="term-key">"location"</span>: <span class="term-val">"Imus, Cavite,
+                  PH"</span>,<br>
+                &nbsp;&nbsp;<span class="term-key">"focus"</span>: [<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="term-val">"Full-Stack Web (PHP, MySQL, Docker)"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="term-val">"Embedded Systems (PIC Microcontrollers)"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="term-val">"Cisco Networking & ADDS Virtualization"</span><br>
+                &nbsp;&nbsp;],<br>
+                &nbsp;&nbsp;<span class="term-key">"status"</span>: <span class="term-val">"Ready to collaborate
+                  🚀"</span><br>
+                }
+              </div>
+              <div class="term-line" style="margin-top: 1rem;">
+                <span class="term-prompt">$</span> <span class="term-cmd">ping -c 1 angeline.live</span>
+              </div>
+              <div class="term-output">
+                64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.042 ms <br>
+                <span class="term-comment"># Systems operating at peak performance.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-user-astronaut"></i> Overview</span>
+          <h2 class="section-title">Bridging <span class="gradient-text">Hardware, Software & Systems</span></h2>
+          <p class="section-subtitle">A versatile Computer Engineering background capable of building high-performance
+            web software, microcontroller firmware, and secure enterprise infrastructures.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Card 1 -->
+          <div class="glass-card about-card">
+            <div class="about-card-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Full-Stack & Systems Development</h3>
+            <p>
+              Experienced in creating end-to-end web applications with robust server-side logic, relational database
+              engineering with MySQL, Docker containerization, and API testing with Postman.
+            </p>
+            <div class="about-pills">
+              <span class="pill">PHP</span>
+              <span class="pill">MySQL</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">Bootstrap</span>
+              <span class="pill">Docker</span>
+              <span class="pill">REST APIs</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card about-card">
+            <div class="about-card-icon"
+              style="background: rgba(245, 158, 11, 0.12); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">
+              <i class="fa-solid fa-microchip"></i></div>
+            <h3>Embedded Systems & PCB Engineering</h3>
+            <p>
+              Skilled in programming firmware for PIC microcontrollers (PIC16F13145) using MPLAB X, VHDL description,
+              Altera Quartus digital logic timing, and PCB routing with Autodesk Fusion.
+            </p>
+            <div class="about-pills">
+              <span class="pill">PIC Microcontrollers</span>
+              <span class="pill">MPLAB X</span>
+              <span class="pill">VHDL</span>
+              <span class="pill">PCB Design</span>
+              <span class="pill">Altera Quartus</span>
+              <span class="pill">Embedded C</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card about-card">
+            <div class="about-card-icon"
+              style="background: rgba(139, 92, 246, 0.12); color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.3);">
+              <i class="fa-solid fa-network-wired"></i></div>
+            <h3>Enterprise Networking & Testing</h3>
+            <p>
+              CCNA-trained in designing and testing complex network topologies in Cisco Packet Tracer and on physical
+              switches/routers using Tera Term serial consoles, VLANs, and IPv4 subnetting.
+            </p>
+            <div class="about-pills">
+              <span class="pill">Cisco Packet Tracer</span>
+              <span class="pill">Tera Term</span>
+              <span class="pill">VLANs / Subnetting</span>
+              <span class="pill">DHCP & DNS</span>
+              <span class="pill">CCNA Routing</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glass-card about-card">
+            <div class="about-card-icon"
+              style="background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">
+              <i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h3>SysAdmin & Cloud Deployment</h3>
+            <p>
+              Hands-on experience deploying centralized ADDS Domain Controllers in VMware Workstation, managing custom
+              GPOs, configuring multi-tenant IIS, and integrating with Microsoft Azure.
+            </p>
+            <div class="about-pills">
+              <span class="pill">Windows Server</span>
+              <span class="pill">Active Directory (ADDS)</span>
+              <span class="pill">Microsoft Azure</span>
+              <span class="pill">VMware</span>
+              <span class="pill">IIS</span>
+              <span class="pill">Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-cubes"></i> Expertise</span>
+          <h2 class="section-title">Technical <span class="gradient-text">Skills Matrix</span></h2>
+          <p class="section-subtitle">Proficiencies acquired through academic rigor, certifications, and hands-on
+            laboratory engineering.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Programming Languages -->
+          <div class="glass-card skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon cat-lang"><i class="fa-solid fa-code"></i></div>
+              <h3>Programming Languages</h3>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-badge"><i class="fa-brands fa-php"></i> PHP</span>
+              <span class="skill-badge"><i class="fa-brands fa-python"></i> Python (Anaconda)</span>
+              <span class="skill-badge"><i class="fa-solid fa-c"></i> C++</span>
+              <span class="skill-badge"><i class="fa-brands fa-java"></i> Java</span>
+              <span class="skill-badge"><i class="fa-brands fa-js"></i> JavaScript</span>
+              <span class="skill-badge"><i class="fa-solid fa-microchip"></i> Assembly / C</span>
+              <span class="skill-badge"><i class="fa-solid fa-terminal"></i> Bash / Scripting</span>
+            </div>
+          </div>
+
+          <!-- Web & Databases -->
+          <div class="glass-card skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon cat-web"><i class="fa-solid fa-database"></i></div>
+              <h3>Web & Database Development</h3>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-badge"><i class="fa-brands fa-html5"></i> HTML5</span>
+              <span class="skill-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+              <span class="skill-badge"><i class="fa-brands fa-bootstrap"></i> Bootstrap</span>
+              <span class="skill-badge"><i class="fa-solid fa-database"></i> MySQL</span>
+              <span class="skill-badge"><i class="fa-solid fa-server"></i> phpMyAdmin</span>
+              <span class="skill-badge"><i class="fa-brands fa-windows"></i> IIS</span>
+              <span class="skill-badge"><i class="fa-solid fa-network-wired"></i> REST APIs</span>
+            </div>
+          </div>
+
+          <!-- Networking & Hardware Testing -->
+          <div class="glass-card skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon cat-net"><i class="fa-solid fa-diagram-project"></i></div>
+              <h3>Networking & Hardware Testing</h3>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-badge"><i class="fa-solid fa-network-wired"></i> Cisco Packet Tracer</span>
+              <span class="skill-badge"><i class="fa-solid fa-terminal"></i> Tera Term (Console/Serial)</span>
+              <span class="skill-badge"><i class="fa-solid fa-route"></i> CCNA Routing & Switching</span>
+              <span class="skill-badge"><i class="fa-solid fa-sitemap"></i> IP Subnetting / DHCP</span>
+              <span class="skill-badge"><i class="fa-solid fa-shield-halved"></i> Port Forwarding & DNS</span>
+            </div>
+          </div>
+
+          <!-- Embedded Systems & Hardware -->
+          <div class="glass-card skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon cat-embed"><i class="fa-solid fa-memory"></i></div>
+              <h3>Embedded Systems & Hardware</h3>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-badge"><i class="fa-solid fa-microchip"></i> PIC Microcontrollers (PIC16F13145)</span>
+              <span class="skill-badge"><i class="fa-solid fa-laptop-code"></i> MPLAB X Ecosystem</span>
+              <span class="skill-badge"><i class="fa-solid fa-draw-polygon"></i> Autodesk Fusion (PCB)</span>
+              <span class="skill-badge"><i class="fa-solid fa-wave-square"></i> VHDL Description</span>
+              <span class="skill-badge"><i class="fa-solid fa-gears"></i> Altera Quartus</span>
+              <span class="skill-badge"><i class="fa-solid fa-plug"></i> Integrated Circuits (ICs)</span>
+            </div>
+          </div>
+
+          <!-- Systems & Cloud -->
+          <div class="glass-card skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon cat-sys"><i class="fa-solid fa-cloud"></i></div>
+              <h3>Systems Administration & Cloud</h3>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-badge"><i class="fa-brands fa-windows"></i> Windows Server Admin</span>
+              <span class="skill-badge"><i class="fa-solid fa-users-gear"></i> Active Directory (ADDS)</span>
+              <span class="skill-badge"><i class="fa-brands fa-microsoft"></i> Microsoft Azure</span>
+              <span class="skill-badge"><i class="fa-solid fa-shield-virus"></i> IAM & Custom GPOs</span>
+              <span class="skill-badge"><i class="fa-brands fa-docker"></i> Docker Containerization</span>
+              <span class="skill-badge"><i class="fa-solid fa-cubes"></i> VMware Workstation</span>
+              <span class="skill-badge"><i class="fa-brands fa-linux"></i> Linux Administration</span>
+            </div>
+          </div>
+
+          <!-- Tools & Software -->
+          <div class="glass-card skill-category-card">
+            <div class="skill-category-header">
+              <div class="skill-cat-icon cat-tools"><i class="fa-solid fa-toolbox"></i></div>
+              <h3>Tools & Workflow</h3>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-badge"><i class="fa-solid fa-paper-plane"></i> Postman</span>
+              <span class="skill-badge"><i class="fa-brands fa-git-alt"></i> Git</span>
+              <span class="skill-badge"><i class="fa-solid fa-pen-ruler"></i> AutoCAD</span>
+              <span class="skill-badge"><i class="fa-brands fa-figma"></i> Figma</span>
+              <span class="skill-badge"><i class="fa-solid fa-server"></i> XAMPP</span>
+              <span class="skill-badge"><i class="fa-solid fa-code"></i> Code Blocks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-folder-open"></i> Portfolio</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Engineering Projects</span></h2>
+          <p class="section-subtitle">Real-world applications spanning web portals, embedded systems, network
+            architectures, and hardware logic.</p>
+        </div>
+
+        <!-- Project Filters -->
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All Projects (9)</button>
+          <button class="filter-btn" data-filter="web">Full-Stack & Web</button>
+          <button class="filter-btn" data-filter="embedded">Embedded & Hardware</button>
+          <button class="filter-btn" data-filter="network">Network & Cloud</button>
+          <button class="filter-btn" data-filter="app">Desktop & Mobile</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 1. GreenBridge Internship Portal -->
+          <div class="glass-card project-card" data-category="web">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag">Full-Stack Web</span>
+                <div class="project-links">
+                  <button class="icon-btn"
+                    onclick="openAngelBot('Tell me more about the GreenBridge Internship Portal project!')"
+                    title="Ask AI about this project">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">GreenBridge Internship Portal</h3>
+              <ul class="project-bullets">
+                <li>Developed a full-stack OJT tracking portal using HTML, CSS, Bootstrap, JavaScript, and PHP.</li>
+                <li>Implemented live time-tracking engines and built communication pipelines between students and
+                  partner firms.</li>
+                <li>Utilized Docker for containerization, Postman for API testing, and engineered server-side database
+                  logic.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">PHP</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Bootstrap</span>
+              <span class="project-tag">Docker</span>
+              <span class="project-tag">Postman</span>
+              <span class="project-tag">MySQL</span>
+            </div>
+          </div>
+
+          <!-- 2. Enterprise Network Implementation -->
+          <div class="glass-card project-card" data-category="network">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag"
+                  style="color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.3);">Networking</span>
+                <div class="project-links">
+                  <button class="icon-btn"
+                    onclick="openAngelBot('Explain the Enterprise Network Implementation project.')" title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Enterprise Network Implementation & Simulation</h3>
+              <ul class="project-bullets">
+                <li>Designed, simulated, and validated complex network topologies and routing configurations in Cisco
+                  Packet Tracer.</li>
+                <li>Configured physical enterprise hardware (switches, routers, host PCs) in lab environments using Tera
+                  Term for serial console CLI staging.</li>
+                <li>Implemented local IPv4 DHCP scopes, VLANs, subnetting schemes, and DNS lookup zones for reliable
+                  device communication.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Cisco Packet Tracer</span>
+              <span class="project-tag">Tera Term</span>
+              <span class="project-tag">VLANs</span>
+              <span class="project-tag">Subnetting</span>
+              <span class="project-tag">DHCP / DNS</span>
+            </div>
+          </div>
+
+          <!-- 3. Windows Server & Cloud Deployment -->
+          <div class="glass-card project-card" data-category="network">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag"
+                  style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">Cloud & SysAdmin</span>
+                <div class="project-links">
+                  <button class="icon-btn"
+                    onclick="openAngelBot('Tell me about the Windows Server Infrastructure and Cloud Deployment project.')"
+                    title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Windows Server Infrastructure & Cloud Deployment</h3>
+              <ul class="project-bullets">
+                <li>Configured a centralized ADDS Domain Controller in a virtualized VMware environment to manage
+                  enterprise security.</li>
+                <li>Structured Organizational Units (OUs), global security groups, and custom GPOs to automate system
+                  configurations.</li>
+                <li>Integrated virtualized resources with Microsoft Azure for cloud-backed workloads and identity
+                  management.</li>
+                <li>Managed multi-tenant environment using IIS, defining port bindings and connection strings for
+                  backend MySQL pipelines.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Windows Server</span>
+              <span class="project-tag">Active Directory</span>
+              <span class="project-tag">Azure</span>
+              <span class="project-tag">VMware</span>
+              <span class="project-tag">IIS</span>
+            </div>
+          </div>
+
+          <!-- 4. Autonomous Line Follower Robot -->
+          <div class="glass-card project-card" data-category="embedded">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag"
+                  style="color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">Embedded Robotics</span>
+                <div class="project-links">
+                  <button class="icon-btn" onclick="openAngelBot('How was the Autonomous Line Follower Robot built?')"
+                    title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Autonomous Line Follower Robot</h3>
+              <ul class="project-bullets">
+                <li>Engineered an autonomous line-following robot utilizing a PIC microcontroller for reliable path
+                  navigation.</li>
+                <li>Wrote and deployed embedded control code utilizing the MPLAB IDE environment to process sensor
+                  inputs and execute motor control.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">PIC Microcontroller</span>
+              <span class="project-tag">MPLAB IDE</span>
+              <span class="project-tag">Embedded C</span>
+              <span class="project-tag">Sensors & Actuators</span>
+            </div>
+          </div>
+
+          <!-- 5. Embedded Microcontroller & Hardware Interface -->
+          <div class="glass-card project-card" data-category="embedded">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag"
+                  style="color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">PCB & Hardware</span>
+                <div class="project-links">
+                  <button class="icon-btn"
+                    onclick="openAngelBot('Tell me about the PIC16F13145 Microcontroller and PCB design project.')"
+                    title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Embedded Microcontroller & Hardware Interface</h3>
+              <ul class="project-bullets">
+                <li>Programmed and debugged firmware for the PIC16F13145 microcontroller within the MPLAB X ecosystem.
+                </li>
+                <li>Designed custom schematic layouts and printed circuit board routing using Autodesk Fusion
+                  (Electronics/PCB).</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">PIC16F13145</span>
+              <span class="project-tag">MPLAB X</span>
+              <span class="project-tag">Autodesk Fusion</span>
+              <span class="project-tag">PCB Routing</span>
+            </div>
+          </div>
+
+          <!-- 6. Traffic Light Controller Simulation -->
+          <div class="glass-card project-card" data-category="embedded">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag"
+                  style="color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">Digital Logic</span>
+                <div class="project-links">
+                  <button class="icon-btn"
+                    onclick="openAngelBot('Explain the Traffic Light Controller Simulation project.')" title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Traffic Light Controller Simulation</h3>
+              <ul class="project-bullets">
+                <li>Constructed a physical diorama of the Silang-Banaybanay intersection to model and analyze real-world
+                  traffic light sequences.</li>
+                <li>Programmed precise traffic light timing logic using Altera Quartus and integrated circuits (ICs) to
+                  replicate green, red, and yellow intervals.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Altera Quartus</span>
+              <span class="project-tag">VHDL / Digital ICs</span>
+              <span class="project-tag">Timing Logic</span>
+              <span class="project-tag">Hardware Diorama</span>
+            </div>
+          </div>
+
+          <!-- 7. Café Point of Sale (POS) System -->
+          <div class="glass-card project-card" data-category="web">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag">Web App</span>
+                <div class="project-links">
+                  <button class="icon-btn" onclick="openAngelBot('Tell me about the Café POS system.')" title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Café Point of Sale (POS) System</h3>
+              <ul class="project-bullets">
+                <li>Built a web-based POS system using PHP and MySQL to process live transactions and inventory
+                  tracking.</li>
+                <li>Engineered form-handling methods to handle seamless data processing from HTML to PHP backends.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">PHP</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">Inventory Engine</span>
+              <span class="project-tag">HTML / CSS</span>
+            </div>
+          </div>
+
+          <!-- 8. Memory Card Game Application -->
+          <div class="glass-card project-card" data-category="app">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag"
+                  style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Desktop App</span>
+                <div class="project-links">
+                  <button class="icon-btn" onclick="openAngelBot('Tell me about the C++ Memory Card Game.')"
+                    title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Memory Card Game Application</h3>
+              <ul class="project-bullets">
+                <li>Developed an interactive desktop matching game application using C++ within the Code Blocks
+                  environment.</li>
+                <li>Programmed state logic to dynamically handle card-flipping mechanics and validate identical pairs.
+                </li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">C++</span>
+              <span class="project-tag">Code Blocks</span>
+              <span class="project-tag">State Logic</span>
+              <span class="project-tag">Algorithms</span>
+            </div>
+          </div>
+
+          <!-- 9. Mobile Authentication Application -->
+          <div class="glass-card project-card" data-category="app">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Mobile
+                  App</span>
+                <div class="project-links">
+                  <button class="icon-btn"
+                    onclick="openAngelBot('Tell me about the Android Mobile Authentication app.')" title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">Mobile Authentication Application</h3>
+              <ul class="project-bullets">
+                <li>Built a mobile registration app using Java inside Android Studio.</li>
+                <li>Integrated custom string processing and state management to run secure user log-in and account
+                  registration flows.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Java</span>
+              <span class="project-tag">Android Studio</span>
+              <span class="project-tag">Authentication</span>
+              <span class="project-tag">UI/UX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & EDUCATION SECTION -->
+    <section class="certs-edu-section" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-award"></i> Credentials</span>
+          <h2 class="section-title">Certifications & <span class="gradient-text">Education</span></h2>
+          <p class="section-subtitle">Verified industry credentials and formal academic training in Computer
+            Engineering.</p>
+        </div>
+
+        <div class="certs-edu-grid">
+          <!-- Certifications Column -->
+          <div class="cert-column">
+            <h3 style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-certificate" style="color: var(--accent-cyan);"></i> Industry Certifications
+            </h3>
+            <div class="cert-list">
+              <div class="cert-item">
+                <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="cert-content">
+                  <h4>CCNA: Introduction to Networks</h4>
+                  <p>Cisco Networking Academy</p>
+                  <span class="cert-date">Jan 2026</span>
+                </div>
+              </div>
+
+              <div class="cert-item">
+                <div class="cert-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div class="cert-content">
+                  <h4>Advanced Embedded C Tips, Tricks, and Cautions</h4>
+                  <p>Microchip University</p>
+                  <span class="cert-date">Nov 2025</span>
+                </div>
+              </div>
+
+              <div class="cert-item">
+                <div class="cert-icon"><i class="fa-solid fa-code-merge"></i></div>
+                <div class="cert-content">
+                  <h4>C Programming: Linked List Data Structures</h4>
+                  <p>Microchip University</p>
+                  <span class="cert-date">Nov 2025</span>
+                </div>
+              </div>
+
+              <div class="cert-item">
+                <div class="cert-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                <div class="cert-content">
+                  <h4>C Programming Callbacks</h4>
+                  <p>Microchip University</p>
+                  <span class="cert-date">Nov 2025</span>
+                </div>
+              </div>
+
+              <div class="cert-item">
+                <div class="cert-icon"><i class="fa-solid fa-code"></i></div>
+                <div class="cert-content">
+                  <h4>Advanced C Programming</h4>
+                  <p>Microchip University</p>
+                  <span class="cert-date">Oct 2025</span>
+                </div>
+              </div>
+
+              <div class="cert-item">
+                <div class="cert-icon"><i class="fa-solid fa-terminal"></i></div>
+                <div class="cert-content">
+                  <h4>Syntax And Structure of C - Simply C</h4>
+                  <p>Microchip University</p>
+                  <span class="cert-date">Oct 2025</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Column -->
+          <div class="edu-column" id="education">
+            <h3 style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-graduation-cap" style="color: var(--accent-emerald);"></i> Formal Education
+            </h3>
+            <div class="glass-card edu-card">
+              <div>
+                <div class="edu-header">
+                  <div class="edu-icon-badge"><i class="fa-solid fa-building-columns"></i></div>
+                  <div class="edu-details">
+                    <h3>De La Salle University – Dasmariñas</h3>
+                    <h4>Bachelor of Science in Computer Engineering</h4>
+                    <span class="mono-text" style="color: var(--text-dim); font-size: 0.85rem;">2022 – 2027</span>
+                  </div>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin-top: 1rem;">
+                  Comprehensive engineering curriculum covering hardware-software co-design, microprocessor
+                  architectures, enterprise computer networks, operating system internals, cloud systems, and database
+                  management.
+                </p>
+
+                <div class="edu-highlights">
+                  <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--accent-cyan);">Core Focus Areas:
+                  </h4>
+                  <ul class="project-bullets">
+                    <li>Embedded Microcontrollers (PIC16F) & Hardware interfacing</li>
+                    <li>Digital Logic, VHDL & FPGA / CPLD synthesis</li>
+                    <li>Enterprise Networking, Cisco CCNA routing & VLAN architecture</li>
+                    <li>Systems Administration (Windows Server ADDS, Azure & Linux)</li>
+                    <li>Full-Stack Web Development (PHP, MySQL, Docker)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div
+                style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+                <span class="pill" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">
+                  <i class="fa-solid fa-circle-check"></i> Active Student Status
+                </span>
+                <a href="#contact" class="btn btn-outline-cyan btn-sm">Connect with Angeline</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & SEND EMAIL SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-envelope"></i> Get In Touch</span>
+          <h2 class="section-title">Let's Build Something <span class="gradient-text">Together</span></h2>
+          <p class="section-subtitle">Interested in working with me? Send a message or direct inquiry below!</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Cards -->
+          <div class="contact-info-col">
+            <div class="glass-card contact-info-card">
+              <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Contact Details</h3>
+
+              <!-- Email -->
+              <div class="contact-method">
+                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="contact-meta" style="flex: 1;">
+                  <p>Email Address</p>
+                  <a href="mailto:joeangelineserrato@gmail.com">joeangelineserrato@gmail.com</a>
+                </div>
+                <button class="btn btn-secondary btn-sm copy-btn" data-copy="joeangelineserrato@gmail.com"
+                  title="Copy Email">
+                  <i class="fa-solid fa-copy"></i>
+                </button>
+              </div>
+
+
+              <!-- LinkedIn -->
+              <div class="contact-method">
+                <div class="contact-icon"
+                  style="background: rgba(79, 172, 254, 0.1); color: var(--accent-blue); border-color: rgba(79, 172, 254, 0.3);">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <div class="contact-meta" style="flex: 1;">
+                  <p>LinkedIn Profile</p>
+                  <a href="https://linkedin.com/in/joeangelineserrato" target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/joeangelineserrato <i class="fa-solid fa-arrow-up-right-from-square"
+                      style="font-size: 0.75rem;"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="contact-method">
+                <div class="contact-icon"
+                  style="background: rgba(245, 158, 11, 0.1); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.3);">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="contact-meta">
+                  <p>Location</p>
+                  <span>Imus, Cavite, Philippines</span>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+
+          <!-- Contact Form -->
+          <div class="glass-card contact-form-card">
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-paper-plane" style="color: var(--accent-cyan);"></i> Send a Direct Message
+            </h3>
+
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name *</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="e.g. John Doe / Tech Recruiter"
+                  required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your Email Address *</label>
+                <input type="email" id="contact-email" class="form-control" placeholder="e.g. name@company.com"
+                  required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input type="text" id="contact-subject" class="form-control"
+                  placeholder="Project collaboration / Internship offer / Inquiry" />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message *</label>
+                <textarea id="contact-message" class="form-control"
+                  placeholder="Hi Angeline, I came across your portfolio and I'm interested in discussing..."
+                  required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="contact-submit-btn" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i> Send Email
+              </button>
+
+              <div id="form-status-box" class="form-status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand-logo">
+          <div class="brand-badge">AS</div>
+          <span>ANGELINE SERRATO</span>
+        </div>
+        <div>
+          <span style="color: var(--text-muted); font-size: 0.88rem;">Systems & Software Developer | Computer
+            Engineering @ DLSU-D</span>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <a href="https://linkedin.com/in/joeangelineserrato" target="_blank" rel="noopener noreferrer"
+            class="icon-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:joeangelineserrato@gmail.com" class="icon-btn" title="Email"><i
+              class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Angeline Serrato. Built with precision & high-tech design.</div>
+        <div class="mono-text" style="color: var(--text-dim);">Imus, Cavite, PH</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       🤖 AI CHATBOT WIDGET (ANGELBOT)
+       ======================================================================= -->
+  <!-- Floating Launcher Button -->
+  <button class="chatbot-trigger-btn" id="chatbot-trigger-btn" aria-label="Open AI Chatbot">
+    <i class="fa-solid fa-robot"></i>
+    <span class="chatbot-badge-label">AI</span>
+  </button>
+
+  <!-- Chatbot Modal Window -->
+  <div class="chatbot-modal" id="chatbot-modal">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+        <div class="chat-title-box">
+          <h4>AngelBot <span class="mono-text" style="font-size: 0.7rem; color: var(--accent-cyan);">AI</span></h4>
+          <div class="chat-status-text">
+            <span class="chat-status-indicator" id="chat-status-dot"></span>
+            <span id="chat-status-text">Ready</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-header-btn" id="chat-clear-btn" title="Clear chat history">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+        <button class="chat-header-btn" id="chat-close-btn" title="Close chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+
+
+    <!-- Message History Area -->
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">
+          Hello! 👋 I'm <strong>AngelBot</strong>, Angeline's AI Assistant. Ask me anything about Angeline's
+          <strong>projects</strong>, <strong>embedded systems</strong>, <strong>networking experience</strong>,
+          <strong>certifications</strong>, or <strong>how to get in touch</strong>!
+        </div>
+        <div class="msg-time">Just now</div>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="chat-quick-prompts">
+      <button class="prompt-chip" data-prompt="What are Angeline's top skills?">🛠️ Skills</button>
+      <button class="prompt-chip" data-prompt="Tell me about the GreenBridge OJT portal project.">🚀 GreenBridge
+        Portal</button>
+      <button class="prompt-chip"
+        data-prompt="What embedded systems & PIC microcontroller experience does Angeline have?">⚡ Embedded /
+        PIC</button>
+      <button class="prompt-chip" data-prompt="What certifications does Angeline hold?">📜 Certifications</button>
+      <button class="prompt-chip" data-prompt="How can I contact or hire Angeline?">✉️ Contact Info</button>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Ask anything about Angeline..."
+        autocomplete="off" />
+      <button id="chat-send-btn" class="chat-send-btn" aria-label="Send Message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- Local Private Secrets (Ignored by Git) -->
+  <script src="js/secrets.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/email.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
