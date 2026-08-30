@@ -129,9 +129,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Pure Live AI API Call
   async function callOpenAiApi(userMessage) {
+    // 1. Try secure Vercel backend serverless function first (/api/chat)
+    try {
+      const serverlessRes = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userMessage: userMessage,
+          messages: [...conversationHistory, { role: "user", content: userMessage }]
+        })
+      });
+      if (serverlessRes.ok) {
+        const data = await serverlessRes.json();
+        if (data?.reply) {
+          conversationHistory.push({ role: "user", content: userMessage });
+          conversationHistory.push({ role: "assistant", content: data.reply });
+          return data.reply;
+        }
+      }
+    } catch (_) {
+      // Backend not reachable, fall back to client key
+    }
+
     const apiKey = (config.OPENAI_API_KEY || "").trim();
     if (!apiKey || apiKey === "YOUR_OPENAI_API_KEY_HERE") {
-      throw new Error("API Key is missing. Please paste your OpenAI or Groq key in `js/config.js`.");
+      throw new Error("API Key is missing. Please add `GROQ_API_KEY` to your Vercel Environment Variables.");
     }
 
     let endpoint = "https://api.openai.com/v1/chat/completions";
