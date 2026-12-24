@@ -133,7 +133,7 @@
 
           <div class="hero-stats">
             <div class="stat-item">
-              <h4>9+</h4>
+              <h4>10+</h4>
               <p>Completed Projects</p>
             </div>
             <div class="stat-item">
@@ -305,6 +305,7 @@
             <div class="skill-items-list">
               <span class="skill-badge"><i class="fa-brands fa-php"></i> PHP</span>
               <span class="skill-badge"><i class="fa-brands fa-python"></i> Python (Anaconda)</span>
+              <span class="skill-badge"><i class="fa-brands fa-python"></i> Django (Ordering POS System)</span>
               <span class="skill-badge"><i class="fa-solid fa-c"></i> C++</span>
               <span class="skill-badge"><i class="fa-brands fa-java"></i> Java</span>
               <span class="skill-badge"><i class="fa-brands fa-js"></i> JavaScript</span>
@@ -375,6 +376,18 @@
               <span class="skill-badge"><i class="fa-brands fa-docker"></i> Docker Containerization</span>
               <span class="skill-badge"><i class="fa-solid fa-cubes"></i> VMware Workstation</span>
               <span class="skill-badge"><i class="fa-brands fa-linux"></i> Linux Administration</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Cloud Fundamentals (NIST, SPI, Deployment Models)</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Shared Responsibility Model</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Virtual Machines</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Virtual Desktop</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Container Instances & Apps</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Functions & App Service</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Virtual Networks, VPN Gateway & ExpressRoute</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure DNS</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Storage Redundancy (LRS, ZRS, GRS, GZRS, RA-GRS, RA-GZRS)</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Blob, Files, Queue, Disk & Table Storage</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Storage Access Tiers</span>
+              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Migrate, Data Box, AzCopy, Storage Explorer & File Sync</span>
             </div>
           </div>
 
@@ -409,7 +422,7 @@
 
         <!-- Project Filters -->
         <div class="project-filters">
-          <button class="filter-btn active" data-filter="all">All Projects (9)</button>
+          <button class="filter-btn active" data-filter="all">All Projects (10)</button>
           <button class="filter-btn" data-filter="web">Full-Stack & Web</button>
           <button class="filter-btn" data-filter="embedded">Embedded & Hardware</button>
           <button class="filter-btn" data-filter="network">Network & Cloud</button>
@@ -417,6 +430,37 @@
         </div>
 
         <div class="projects-grid">
+          <!-- Thesis: De LaSafety -->
+          <div class="glass-card project-card" data-category="app embedded">
+            <div class="project-top">
+              <div class="project-header-bar">
+                <span class="project-category-tag">Thesis Project</span>
+                <div class="project-links">
+                  <button class="icon-btn" onclick="openAngelBot('Tell me about the De LaSafety thesis project.')" title="Ask AI">
+                    <i class="fa-solid fa-robot"></i>
+                  </button>
+                </div>
+              </div>
+              <h3 class="project-title">De LaSafety: Handheld Portable Safety Device</h3>
+              <ul class="project-bullets">
+                <li>Portable safety device with automated emergency alerts and a physical deterrent, co-developed with Kirsten Jaslie B. Serrano and Maeryl Faith P. Bobadilla.</li>
+                <li><strong>Software lead:</strong> built the companion Android app in Android Studio with Kotlin, Jetpack Compose and Material 3: BLE scanning and pairing, connection status, battery level, Edit/Lock toggle and emergency call test controls.</li>
+                <li>Used a custom BLE Service/Characteristic UUID (12345678-1234-1234-1234-1234567890AB) to sync 3 emergency contacts to the device’s flash memory, with no login or database, as approved by the panel.</li>
+                <li>Researched 2G vs. 4G LTE and GNSS; sends location as plain-text coordinates by SMS because telcos block links.</li>
+                <li>v2 hardware: LilyGO T-A7670SA R2, protected 18650 battery, TinyGSM and TinyGPS++, sequential calling, buzzer with cancel button and 3D-printed enclosure.</li>
+                <li>CPE Practice and Design 1, DLSU-D. First-semester documentation: Dec 5, 2026. Formal testing and refinements ongoing, Jan–Apr 2027.</li>
+              </ul>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Kotlin</span>
+              <span class="project-tag">Jetpack Compose</span>
+              <span class="project-tag">Material 3</span>
+              <span class="project-tag">BLE</span>
+              <span class="project-tag">LilyGO T-A7670SA</span>
+              <span class="project-tag">GNSS</span>
+            </div>
+          </div>
+
           <!-- 1. GreenBridge Internship Portal -->
           <div class="glass-card project-card" data-category="web">
             <div class="project-top">
@@ -535,6 +579,7 @@
                   navigation.</li>
                 <li>Wrote and deployed embedded control code utilizing the MPLAB IDE environment to process sensor
                   inputs and execute motor control.</li>
+                <li>Controlled the robot through an in-app Bluetooth connection.</li>
               </ul>
             </div>
             <div class="project-tags">
@@ -542,6 +587,7 @@
               <span class="project-tag">MPLAB IDE</span>
               <span class="project-tag">Embedded C</span>
               <span class="project-tag">Sensors & Actuators</span>
+              <span class="project-tag">Bluetooth</span>
             </div>
           </div>
 
