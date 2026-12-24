@@ -105,8 +105,16 @@ Key Technical Projects:
    - Designed custom schematic layouts and PCB routing with Autodesk Fusion (Electronics/PCB).
 9. Autonomous Line Follower Robot:
    - Autonomous line-following robot with PIC microcontroller, programmed in MPLAB IDE to process sensor inputs and execute motor control.
+10. De LaSafety (Thesis, Handheld Portable Safety Device with Automated Emergency Alerts and Physical Deterrent):
+   - Co-developed with Kirsten Jaslie B. Serrano and Maeryl Faith P. Bobadilla (CPE Practice and Design 1, DLSU-D).
+   - Angeline is software lead: Android app in Kotlin, Jetpack Compose, Material 3; BLE pairing, battery level, Edit/Lock, call test controls; syncs 3 emergency contacts to device flash; no login/database per panel approval.
+   - Researched 2G vs 4G LTE/GNSS; plain-text coordinates by SMS. Hardware: LilyGO T-A7670SA R2, 18650 battery, TinyGSM/TinyGPS++.
+   - Formal testing and refinements ongoing Jan-Apr 2027.
+The Line Follower Robot is also controlled through an in-app Bluetooth connection.
 
 Skills:
+- Django: used to build an Ordering POS system with Python.
+- Azure knowledge: cloud fundamentals (NIST, SPI, deployment models), shared responsibility, VMs, Virtual Desktop, Containers, Functions, App Service, networking (VNet, VPN Gateway, ExpressRoute, DNS), storage and redundancy, access tiers, migration tools.
 - Programming Languages: PHP, Python (Anaconda), C++, Java, JavaScript, Assembly / C (for Microcontrollers), Bash/Scripting.
 - Web & Databases: HTML5, CSS3, Bootstrap, MySQL, phpMyAdmin, IIS, REST APIs.
 - Networking & Hardware Testing: Cisco Packet Tracer, Tera Term, CCNA Routing & Switching, IP Subnetting, Port Forwarding, DHCP, DNS Mapping.
