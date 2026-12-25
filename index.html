@@ -30,11 +30,1741 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/chatbot.css" />
+  <style>/* ==========================================================================
+   ANGELINE SERRATO - PORTFOLIO DESIGN SYSTEM
+   Theme: High-Tech Cyber-Engineering & Glassmorphism
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-primary: #0a0d14;
+  --bg-secondary: #101524;
+  --bg-card: rgba(18, 24, 38, 0.7);
+  --bg-card-hover: rgba(26, 35, 56, 0.85);
+  --bg-glass: rgba(15, 23, 42, 0.65);
+
+  --accent-cyan: #00f2fe;
+  --accent-blue: #4facfe;
+  --accent-emerald: #10b981;
+  --accent-purple: #8b5cf6;
+  --accent-amber: #f59e0b;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-glow: #38bdf8;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(0, 242, 254, 0.35);
+  --border-glow: rgba(0, 242, 254, 0.6);
+
+  --glow-cyan: 0 0 25px rgba(0, 242, 254, 0.25);
+  --glow-blue: 0 0 25px rgba(79, 172, 254, 0.25);
+  --glow-purple: 0 0 25px rgba(139, 92, 246, 0.25);
+
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit', var(--font-sans);
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Transitions & Spacing */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --container-width: 1200px;
+}
+
+/* Reset & Base Setup */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Background Canvas & Ambient Mesh */
+#ambient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+.bg-mesh-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+}
+
+.glow-1 {
+  top: -100px;
+  left: 10%;
+  background: var(--accent-cyan);
+}
+
+.glow-2 {
+  top: 40%;
+  right: 5%;
+  background: var(--accent-purple);
+}
+
+.glow-3 {
+  bottom: 5%;
+  left: 15%;
+  background: var(--accent-blue);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 50%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.mono-text {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Section Common Styling */
+section {
+  padding: 6.5rem 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-cyan);
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  color: #050b14;
+  box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 242, 254, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.btn-outline-cyan {
+  background: transparent;
+  color: var(--accent-cyan);
+  border-color: rgba(0, 242, 254, 0.4);
+}
+
+.btn-outline-cyan:hover {
+  background: rgba(0, 242, 254, 0.12);
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.glass-card:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(10, 13, 20, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: var(--transition-fast);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 75px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #050b14;
+  font-weight: 900;
+  font-size: 1.1rem;
+  box-shadow: var(--glow-cyan);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  position: relative;
+  padding: 0.4rem 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-cyan);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+  transition: var(--transition-fast);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+  padding-top: 9.5rem;
+  padding-bottom: 5rem;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-badge-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.5rem;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  color: #34d399;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero-roles {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  min-height: 2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.typing-text {
+  color: var(--accent-cyan);
+  border-right: 2px solid var(--accent-cyan);
+  padding-right: 4px;
+  animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.hero-bio {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.stat-item h4 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+}
+
+.stat-item p {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Hero Terminal Box */
+.terminal-window {
+  background: #0d111c;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glow-cyan);
+  overflow: hidden;
+}
+
+.terminal-bar {
+  background: #141a29;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.t-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #10b981; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.terminal-body {
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.term-line {
+  margin-bottom: 0.75rem;
+}
+
+.term-prompt {
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.term-cmd {
+  color: var(--text-main);
+}
+
+.term-output {
+  color: var(--text-muted);
+  padding-left: 1rem;
+}
+
+.term-key {
+  color: var(--accent-purple);
+}
+
+.term-val {
+  color: #38bdf8;
+}
+
+.term-comment {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   ABOUT & EXPERTISE OVERVIEW
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.about-card {
+  padding: 2.2rem;
+}
+
+.about-card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 242, 254, 0.1);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--accent-cyan);
+  margin-bottom: 1.25rem;
+}
+
+.about-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.about-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SKILLS MATRIX
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.75rem;
+}
+
+.skill-category-card {
+  padding: 1.75rem;
+}
+
+.skill-category-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.skill-cat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.cat-lang { background: rgba(0, 242, 254, 0.12); color: var(--accent-cyan); }
+.cat-web { background: rgba(79, 172, 254, 0.12); color: var(--accent-blue); }
+.cat-net { background: rgba(139, 92, 246, 0.12); color: var(--accent-purple); }
+.cat-embed { background: rgba(245, 158, 11, 0.12); color: var(--accent-amber); }
+.cat-sys { background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); }
+.cat-tools { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+
+.skill-category-header h3 {
+  font-size: 1.15rem;
+}
+
+.skill-items-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: var(--transition-fast);
+}
+
+.skill-badge:hover {
+  background: rgba(0, 242, 254, 0.08);
+  border-color: rgba(0, 242, 254, 0.4);
+  transform: translateY(-2px);
+  color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   PROJECTS SECTION & FILTERS
+   ========================================================================== */
+.project-filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--accent-cyan);
+  color: #050b14;
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  height: 100%;
+}
+
+.project-top {
+  margin-bottom: 1.25rem;
+}
+
+.project-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.project-category-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(0, 242, 254, 0.1);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+.project-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.icon-btn:hover {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: rgba(0, 242, 254, 0.1);
+}
+
+.project-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+  transition: var(--transition-fast);
+}
+
+.project-card:hover .project-title {
+  color: var(--accent-cyan);
+}
+
+.project-bullets {
+  list-style: none;
+  margin-bottom: 1.25rem;
+}
+
+.project-bullets li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.project-bullets li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent-cyan);
+  font-weight: bold;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   CERTIFICATIONS & EDUCATION
+   ========================================================================== */
+.certs-edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.cert-item:hover {
+  background: rgba(0, 242, 254, 0.04);
+  border-color: rgba(0, 242, 254, 0.3);
+  transform: translateX(4px);
+}
+
+.cert-icon {
+  font-size: 1.35rem;
+  color: var(--accent-cyan);
+  padding-top: 2px;
+}
+
+.cert-content h4 {
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
+}
+
+.cert-content p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cert-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.edu-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.edu-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.edu-icon-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-emerald);
+  font-size: 1.5rem;
+}
+
+.edu-details h3 {
+  font-size: 1.25rem;
+}
+
+.edu-details h4 {
+  font-size: 1rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+}
+
+.edu-highlights {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   CONTACT & SEND EMAIL SECTION
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+}
+
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.contact-info-card {
+  padding: 2rem;
+}
+
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-method:last-child {
+  margin-bottom: 0;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 242, 254, 0.1);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.contact-meta p {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contact-meta a,
+.contact-meta span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.contact-meta a:hover {
+  color: var(--accent-cyan);
+}
+
+.config-note-box {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px dashed rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  font-size: 0.85rem;
+  color: #fbbf24;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* Contact Form */
+.contact-form-card {
+  padding: 2.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.35rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.form-control {
+  width: 100%;
+  background: rgba(10, 13, 20, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  display: none;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.form-status.success {
+  display: block;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.form-status.error {
+  display: block;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background: #07090e;
+  border-top: 1px solid var(--border-subtle);
+  padding: 3.5rem 0 2rem 0;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-roles {
+    justify-content: center;
+  }
+
+  .hero-bio {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .about-grid,
+  .certs-edu-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 13, 20, 0.97);
+    backdrop-filter: blur(25px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 999;
+    transform: translateY(-150%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .mobile-menu.open {
+    transform: translateY(0);
+  }
+
+  .mobile-menu a {
+    font-size: 1.1rem;
+    padding: 0.5rem 0;
+    color: var(--text-main);
+  }
+
+  section {
+    padding: 4.5rem 0;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+  <style>/* ==========================================================================
+   AI ASSISTANT (ANGELBOT) - CHATBOT WIDGET STYLES
+   ========================================================================== */
+
+/* Floating Launch Button */
+.chatbot-trigger-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #8b5cf6 100%);
+  color: #050b14;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 8px 30px rgba(0, 242, 254, 0.4), 0 0 15px rgba(139, 92, 246, 0.3);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.chatbot-trigger-btn:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 12px 35px rgba(0, 242, 254, 0.6), 0 0 25px rgba(139, 92, 246, 0.5);
+}
+
+.chatbot-badge-label {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  background: #10b981;
+  color: #050b14;
+  font-size: 0.65rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 2px solid #0a0d14;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Chat Window Modal */
+.chatbot-modal {
+  position: fixed;
+  bottom: 6.8rem;
+  right: 2rem;
+  width: 400px;
+  max-width: calc(100vw - 2.5rem);
+  height: 580px;
+  max-height: calc(100vh - 8.5rem);
+  background: #0d121f;
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 242, 254, 0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 1002;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(25px) scale(0.95);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+
+.chatbot-modal.open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0) scale(1);
+}
+
+/* Chatbot Header */
+.chat-header {
+  padding: 1rem 1.25rem;
+  background: #131b2e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chat-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00f2fe, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #050b14;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+.chat-title-box h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chat-status-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chat-status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.chat-status-indicator.offline {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chat-header-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chat-header-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+}
+
+/* Chat Messages Container */
+.chat-messages {
+  flex: 1;
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* Message Bubble */
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  animation: fadeInMsg 0.25s ease forwards;
+}
+
+@keyframes fadeInMsg {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+}
+
+.msg-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  word-break: break-word;
+}
+
+.chat-msg.bot .msg-bubble {
+  background: rgba(25, 33, 52, 0.9);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg.user .msg-bubble {
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  color: #050b14;
+  font-weight: 500;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-time {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.chat-msg.user .msg-time {
+  align-self: flex-end;
+}
+
+/* Markdown formatting inside bot replies */
+.msg-bubble ul {
+  padding-left: 1.2rem;
+  margin: 0.4rem 0;
+}
+
+.msg-bubble li {
+  margin-bottom: 0.25rem;
+}
+
+.msg-bubble strong {
+  color: var(--accent-cyan);
+}
+
+/* Quick Prompt Suggestions */
+.chat-quick-prompts {
+  padding: 0.5rem 1rem;
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(10, 13, 20, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.chat-quick-prompts::-webkit-scrollbar {
+  display: none;
+}
+
+.prompt-chip {
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  color: #93c5fd;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.prompt-chip:hover {
+  background: rgba(0, 242, 254, 0.15);
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+
+/* Chat Input Bar */
+.chat-input-bar {
+  padding: 0.75rem 1rem;
+  background: #111728;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.chat-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  padding: 0.65rem 1rem;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  transition: border-color 0.2s;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  background: rgba(0, 242, 254, 0.03);
+}
+
+.chat-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  border: none;
+  color: #050b14;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  flex-shrink: 0;
+}
+
+.chat-send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+/* Typing Indicator Animation */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.5rem 0.75rem;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* API Key Settings Overlay / Banner */
+.token-config-banner {
+  font-size: 0.72rem;
+  background: rgba(245, 158, 11, 0.1);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  padding: 0.4rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.token-config-link {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+}
+</style>
 
   <!-- EmailJS SDK (Optional for direct sending) -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>:root{--bg-card:#fffdf4ee;--bg-card-hover:#fffdf4;--bg-glass:#fffdf4f2;--text-main:#17301f;--text-muted:#3d5142;--text-dim:#55685a;--text-glow:#1f5c3a;--accent-cyan:#1f6b45;--accent-blue:#1d5f7a;--accent-emerald:#1f6b45;--accent-purple:#6a4c2a;--accent-amber:#8a5a0a;--border-subtle:#1f6b4533;--border-accent:#1f6b4588;--border-glow:#1f6b45;--glow-cyan:0 8px 24px #17301f22;--glow-blue:0 8px 24px #17301f22;--font-sans:'Nunito Sans',sans-serif;--font-heading:'Fraunces',Georgia,serif;--font-mono:'Nunito Sans',sans-serif}
+html,body{overflow-x:clip}body{background:#bfe3f2}
+#sky{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1}
+#ambient-canvas,.bg-mesh-glow,.hero-visual{display:none!important}
+.hero-grid{grid-template-columns:1fr!important;max-width:860px}
+main section{background:none}
+.hero-content,.section-header{background:#fffdf4e8;border-radius:24px;padding:2rem}
+.gradient-text{background:none;-webkit-text-fill-color:currentColor;color:var(--accent-emerald)}
+.glass-card{background:var(--bg-card);backdrop-filter:none}
+.skill-badge,.pill,.project-tag,.filter-btn,.form-control,.btn-secondary,.icon-btn{background:#eef4e4;color:#17301f}
+.filter-btn.active,.btn-primary{background:#1f6b45;color:#fff}
+.footer{background:#fffdf4}
+.cert-column{background:#efe2bd;background-image:repeating-radial-gradient(ellipse at 20% 30%,transparent 0 34px,#8a6a2a2e 35px 36px),repeating-radial-gradient(ellipse at 85% 75%,transparent 0 42px,#8a6a2a2e 43px 44px);border:2px solid #8a6a2a;border-radius:18px;padding:1.5rem;color:#2e2412}
+.cert-column .cert-list{position:relative;display:block}
+.cert-column .cert-list::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px dashed #a4432b}
+.cert-column .cert-item{position:relative;width:calc(50% - 26px);margin-bottom:14px;background:#fffaea;flex-direction:column}
+.cert-column .cert-item:nth-child(even){margin-left:auto}
+.cert-column .cert-item::after{content:"";position:absolute;top:20px;right:-34px;width:14px;height:14px;border-radius:50%;background:#a4432b;border:3px solid #fffaea}
+.cert-column .cert-item:nth-child(even)::after{right:auto;left:-34px}
+@media(max-width:600px){.cert-column .cert-list::before{left:10px}.cert-column .cert-item,.cert-column .cert-item:nth-child(even){width:auto;margin-left:40px}.cert-column .cert-item::after,.cert-column .cert-item:nth-child(even)::after{left:-39px;right:auto}.hero-content,.section-header{padding:1.25rem}}
+
+.hero .hero-content{background:none;padding:0;color:#fff;text-shadow:0 2px 14px #1b1446}
+.hero-content .hero-bio,.hero-content .hero-bio strong,.hero-content h1,.hero-content .gradient-text,.hero-content .hero-roles *,.hero-content .stat-item *{color:#fff}
+.hero-title{font-size:clamp(3rem,9vw,6.5rem)!important;line-height:1.02}
+/* nature boxes */
+.glass-card,.section-header{background:linear-gradient(160deg,#fbf6e6f2,#dfe9cff0)!important;border:1px solid #ffffff88;border-radius:28px 8px 28px 8px;box-shadow:0 16px 36px #14102f44}
+.skill-badge,.pill,.project-tag,.filter-btn,.icon-btn,.btn-secondary{background:#e3ecd2;border-color:#6f8f5a66;border-radius:14px 4px}
+.filter-btn.active,.btn-primary{background:linear-gradient(135deg,#2f6b47,#6f8f3f);color:#fff}
+/* trail map */
+.cert-column{background:radial-gradient(ellipse at 12% 18%,#8fb57a88,transparent 32%),radial-gradient(ellipse at 92% 48%,#7fb6c988,transparent 30%),radial-gradient(ellipse at 15% 85%,#8fb57a88,transparent 34%),linear-gradient(#f1e6bf,#cfdcae);border:0;border-radius:40px 14px 40px 14px;box-shadow:0 18px 40px #14102f55,inset 0 0 50px #8a6a2a55}
+.cert-column .cert-list{counter-reset:stop}
+.cert-column .cert-list::before{left:calc(50% - 30px);width:60px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='160'%3E%3Cpath d='M30 0C65 40 65 40 30 80S-5 120 30 160' fill='none' stroke='%23c9a66b' stroke-width='12'/%3E%3Cpath d='M30 0C65 40 65 40 30 80S-5 120 30 160' fill='none' stroke='%23704a25' stroke-width='2' stroke-dasharray='7 7'/%3E%3C/svg%3E") repeat-y}
+.cert-column .cert-item{width:calc(50% - 40px);counter-increment:stop;background:#fffaeaf2;border:1px solid #8a6a2a55;border-radius:20px 6px}
+.cert-column .cert-item::after{content:counter(stop);top:14px;right:-55px;width:30px;height:30px;display:grid;place-items:center;border-radius:50% 50% 50% 4px;background:#2f6b47;color:#fff;font-weight:700;border:2px solid #fffaea}
+.cert-column .cert-item:nth-child(even)::after{right:auto;left:-55px}
+/* header and footer blend into the scene */
+.navbar,.navbar.scrolled{background:linear-gradient(#17123ae6,#17123a00)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.navbar .nav-link,.navbar .brand-logo span,.navbar .mobile-toggle{color:#fff!important;text-shadow:0 1px 8px #000a}
+.mobile-menu{background:#1d2a3cf7!important;border:0!important}.mobile-menu a{color:#fff!important}
+.footer{background:linear-gradient(#10251d00,#10251df2 45%,#0b1a14)!important;border:0!important;padding-top:8rem!important}
+.footer *{color:#f1ecd8!important}.footer-bottom{border:0!important}
+@media(max-width:600px){.cert-column .cert-list::before{left:-10px}.cert-column .cert-item,.cert-column .cert-item:nth-child(even){width:auto;margin-left:58px}.cert-column .cert-item::after,.cert-column .cert-item:nth-child(even)::after{left:-53px;right:auto}}
+
+/* island road map */
+.certs-edu-grid{grid-template-columns:1fr!important}
+.cert-column{background:linear-gradient(#2a8fb0,#176477);color:#fff;box-shadow:0 18px 40px #14102f66}
+.cert-column .cert-list::before{display:none}
+.isle{position:absolute;inset:0;width:100%;height:100%}
+.cert-column .cert-item{z-index:1;width:36%;margin-bottom:54px;margin-top:24px;color:#17301f}
+.cert-column .cert-item::after{display:none}
+@media(max-width:600px){.cert-column{padding:1rem .75rem}.cert-column .cert-item,.cert-column .cert-item:nth-child(even){width:auto;margin-left:62px}}
+
+.cert-column{background:#e9dfc3;color:#2e2412;border:8px solid #f4ecd4;outline:2px solid #6b5330;border-radius:6px}
+a.cert-item{text-decoration:none;cursor:pointer;transition:box-shadow .2s,translate .2s}
+a.cert-item:hover,a.cert-item:focus-visible{translate:0 -4px;box-shadow:0 10px 24px #0006;outline:3px solid #2f6b47}
+.cert-verify{display:block;margin-top:6px;font-weight:700;color:#1f6b45;text-decoration:underline}
+
+.cert-column{background:#1d1c4e;color:#fff;border:0;outline:0;border-radius:28px;overflow:hidden}
+.cert-column .cert-item{background:#fff6ecee;border:1px solid #ffd9b0;border-radius:18px;box-shadow:0 10px 26px #0d0b2e88;color:#2a2150}
+
+/* dark glass */
+:root{--text-main:#f4f2ff;--text-muted:#cfcbe8;--text-dim:#a9a4c9;--accent-cyan:#7fe7ff;--accent-blue:#9db4ff;--accent-emerald:#7ff0c0;--accent-purple:#d3a6ff;--accent-amber:#ffd08a;--text-glow:#bdf1ff;--bg-glass:#14122ecc}
+.glass-card,.section-header,.dock-cards a,.prompt-bar{background:linear-gradient(160deg,#2a2752b3,#100e26cc)!important;backdrop-filter:blur(16px) saturate(150%);border:1px solid #ffffff2e;border-radius:22px;box-shadow:0 0 24px #8f7bff40,inset 0 1px 0 #ffffff26;color:var(--text-main)}
+.skill-badge,.pill,.project-tag,.filter-btn,.icon-btn,.btn-secondary,.form-control{background:#ffffff14;color:#f4f2ff;border-color:#ffffff2e;border-radius:999px}
+.form-control{border-radius:14px}.form-control option{color:#000}
+.filter-btn.active,.btn-primary{background:linear-gradient(90deg,#6a5cff,#c04cc9);color:#fff}
+.cert-column .cert-item{background:#16132fcc;backdrop-filter:blur(14px);border-color:#ffffff40;color:#f4f2ff;box-shadow:0 0 22px #b99cff66}
+.cert-verify{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;margin-top:10px;color:#fff;background:linear-gradient(135deg,#31c6ff,#8a5cff,#ff5fa2);box-shadow:0 0 18px #8a5cffaa;text-decoration:none}
+img.brand-badge{width:42px;height:42px;border-radius:50%;object-fit:cover;padding:0;border:2px solid #fff9}
+.dock{position:relative;z-index:2;width:min(1000px,calc(100% - 32px));margin:2.5rem auto 0;display:grid;gap:16px}
+.prompt-bar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 20px;border-radius:999px!important}
+.prompt-bar input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit}
+.prompt-bar:focus-within{box-shadow:0 0 34px #7fe7ff80}
+.orb{flex:none;width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;cursor:pointer}
+.o1{background:linear-gradient(135deg,#00c6ff,#0072ff)}.o2{background:linear-gradient(135deg,#ff9a44,#ff3d77)}.o3{background:linear-gradient(135deg,#8a5cff,#d94cff)}
+.dock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dock-cards a{display:grid;gap:4px;padding:18px;text-decoration:none}.dock-cards span{font-size:.85rem;color:#cfcbe8}.dock-cards i{color:#7fe7ff;font-size:1.3rem}
+.hero{flex-direction:column}
+@media(max-width:700px){.dock-cards{grid-template-columns:1fr}.orb{width:36px;height:36px}}
+
+/* assistant panel */
+.chatbot-modal{background:radial-gradient(circle at 70% 0,#4b32a8aa,transparent 45%),#0f0c22f2!important;border:1px solid #a58bff66!important;border-radius:24px!important;box-shadow:0 0 50px #7a5cff66!important}
+.chatbot-modal.open{display:grid!important;width:min(820px,calc(100vw - 24px))!important;height:min(640px,calc(100dvh - 110px))!important;max-height:none!important;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+.chatbot-modal .chat-header{grid-column:1/-1;background:none;border-bottom:1px solid #ffffff1a}
+.chat-quick-prompts{grid-column:1;grid-row:2/5;display:flex!important;flex-direction:column;gap:6px;padding:12px!important;border-right:1px solid #ffffff1a;overflow:auto}
+.chat-quick-prompts .prompt-chip{text-align:left;width:100%;background:none;border:1px solid transparent;border-radius:999px;color:#d8d3f5;padding:9px 14px;white-space:normal}
+.prompt-chip:hover{background:#7a5cff33;border-color:#a58bff88}
+.bot-welcome{grid-column:2;grid-row:2;text-align:center;padding:18px 14px 0}
+.bot-welcome h3{color:#fff;font-size:1.9rem;line-height:1.15;margin-bottom:14px}
+.bot-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bot-cards button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px;min-height:118px;border-radius:16px;border:1px solid #a58bff55;background:linear-gradient(160deg,#ffffff14,#ffffff05);color:#fff;cursor:pointer;font:inherit}
+.bot-cards span{font-size:.75rem;color:#b9b3dd}.bot-cards i{margin-top:auto;color:#cbbcff}
+.chatbot-modal:has(.chat-msg.user) .bot-welcome,.chatbot-modal:has(.chat-msg.user) .chat-msg.bot:first-child{display:none}
+.chatbot-modal .chat-msg.bot:first-child:not(:has(~.chat-msg)){display:none}
+.chatbot-modal .chat-messages{grid-column:2;grid-row:3;min-height:0}
+.chatbot-modal .chat-input-bar{grid-column:2;grid-row:4;margin:12px;border:1px solid #a58bff88;border-radius:20px;background:#ffffff0d;box-shadow:0 0 24px #7a5cff55;padding:12px}
+.chat-input{background:none!important;border:0!important;color:#fff!important}
+.chat-send-btn{border-radius:12px!important;background:linear-gradient(135deg,#6a5cff,#b35cff)!important;color:#fff!important}
+@media(max-width:700px){.chatbot-modal.open{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto}.chat-quick-prompts{grid-column:1;grid-row:4;flex-direction:row;border:0}.chat-quick-prompts .prompt-chip{width:auto;white-space:nowrap}.bot-welcome,.chatbot-modal .chat-messages{grid-column:1}.chatbot-modal .chat-input-bar{grid-column:1;grid-row:5}.bot-cards{grid-template-columns:1fr 1fr}.bot-cards button{min-height:74px}.bot-welcome h3{font-size:1.35rem}}
+
+/* chat only */
+.chat-quick-prompts{display:none!important}
+.chatbot-modal.open{width:min(560px,calc(100vw - 24px))!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}
+.bot-welcome,.chatbot-modal .chat-messages,.chatbot-modal .chat-input-bar{grid-column:1!important}
+.chatbot-modal .chat-input-bar{grid-row:4!important}
+.bot-cards{grid-template-columns:1fr 1fr}.bot-cards button{min-height:88px}
+.chatbot-trigger-btn{width:62px!important;height:62px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:0 0 26px #8a6cffcc!important}
+.ab-icon{width:100%;height:100%;display:block}
+.chat-avatar{background:none!important;border:0!important;padding:0!important;width:38px;height:38px}
+
+
+/* fluid sizing */
+img,svg{max-width:100%}.container{width:100%;max-width:1200px;padding-inline:clamp(14px,4vw,32px)}
+.section-title{font-size:clamp(1.8rem,5vw,3rem)}.hero-title{font-size:clamp(2.4rem,8vw,6rem)!important;overflow-wrap:anywhere}
+.cert-content h4,.contact-meta a{overflow-wrap:anywhere}
+.cert-column .cert-item{width:min(40%,380px)}
+@media(max-width:900px){.about-grid,.skills-grid,.contact-grid{grid-template-columns:1fr!important}.cert-column .cert-item{width:44%}}
+@media(max-width:600px){.cert-column .cert-item,.cert-column .cert-item:nth-child(even){width:auto;margin-left:62px}.glass-card,.section-header{padding:1.1rem}}
+
+/* certifications: frosted like the other boxes */
+.cert-column{background:linear-gradient(160deg,#2a2752b3,#100e26cc)!important;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid #ffffff2e!important;outline:0!important;border-radius:22px!important;box-shadow:0 0 24px #8f7bff40,inset 0 1px 0 #ffffff26!important;padding:2rem 0 1.25rem!important;overflow:hidden;color:var(--text-main)!important}
+.cert-column>h3{justify-content:center}
+.cert-column .cert-list{display:block!important;position:relative;height:430px;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.cert-column .cert-list.dragging{cursor:grabbing}
+.cert-column .cert-list a.cert-item{position:absolute!important;left:50%;top:20px;margin:0!important;width:min(300px,68%)!important;height:390px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:24px 18px;translate:none;background:linear-gradient(160deg,#3b3770f5,#181533f7)!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #ffffff40!important;border-radius:22px!important;box-shadow:0 18px 36px #0006,0 0 22px #8f7bff40,inset 0 1px 0 #ffffff30!important;color:var(--text-main)!important;will-change:transform,opacity;transition:transform .7s cubic-bezier(.25,.8,.25,1),opacity .7s cubic-bezier(.25,.8,.25,1),visibility .7s}
+.cert-column .cert-list.dragging a.cert-item{transition:none}
+.cert-column .cert-item .cert-icon{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;font-size:3.6rem;color:var(--accent-cyan);background:radial-gradient(circle at 35% 30%,#ffffff2e,#ffffff0a);border:1px solid #ffffff40;box-shadow:0 0 34px #8f7bff55}
+.cert-column .cert-item :is(h4,.cert-date){color:var(--text-main)!important}
+.cert-column .cert-item p{color:var(--text-muted)!important}
+.cert-column .cert-item h4{font-family:var(--font-heading);font-size:1.2rem}
+.cert-column .cert-verify{transition:opacity .4s,visibility .4s}
+.cert-item:not(.front) .cert-verify{visibility:hidden;opacity:0}
+.cert-column .cert-content{transition:opacity .5s}
+.cert-column .cert-item:not(.front) .cert-content{opacity:0}
+.cert-column .cert-list a.cert-item:hover,.cert-column .cert-list a.cert-item:focus-visible{outline:2px solid #a58bff}
+.flow-nav{display:flex;justify-content:center;gap:16px;margin-top:8px}
+.flow-nav button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff14;color:#f4f2ff;cursor:pointer;transition:background .25s}
+.flow-nav button:hover{background:#7a5cff55}
+/* depth: spotlight, layered card shadows, floor shadow */
+.cert-column{background:radial-gradient(ellipse 55% 60% at 50% 22%,#a99bff38,transparent 70%),linear-gradient(160deg,#2a2752b3,#100e26e6)!important;box-shadow:0 2px 4px #0006,0 14px 28px #0007,0 36px 70px #05031488,0 0 30px #8f7bff33,inset 0 1px 0 #ffffff40,inset 0 -40px 60px #05031466!important}
+.cert-column .cert-list{height:450px}
+.cert-column .cert-list a.cert-item{box-shadow:0 2px 3px #0009,0 10px 18px #05031499,0 26px 44px #050314aa,inset 0 1px 0 #ffffff55,inset 1px 0 0 #ffffff22,inset 0 -24px 36px #05031466!important}
+.cert-column .cert-list a.cert-item.front{box-shadow:0 2px 4px #000a,0 14px 24px #050314bb,0 34px 60px #050314cc,0 0 34px #8f7bff66,inset 0 1px 0 #ffffff70,inset 1px 0 0 #ffffff30,inset 0 -30px 44px #05031470!important}
+.cert-column .cert-list a.cert-item::before{content:"";position:absolute;left:6%;right:6%;top:calc(100% + 12px);height:22px;border-radius:50%;background:radial-gradient(closest-side,#000c,transparent);pointer-events:none}
+.cert-column .cert-item .cert-icon{box-shadow:0 4px 6px #0007,0 16px 28px #050314bb,0 0 34px #8f7bff44,inset 0 2px 3px #ffffff55,inset 0 -12px 22px #05031499}
+.cert-column .cert-item h4{text-shadow:0 2px 8px #000a}
+.cert-column .cert-verify{box-shadow:0 6px 12px #0008,0 0 18px #8a5cffaa,inset 0 1px 1px #ffffff88,inset 0 -3px 6px #0004}
+.flow-nav button{box-shadow:0 6px 14px #0007,inset 0 1px 0 #ffffff44}
+@media(prefers-reduced-motion:reduce){.cert-column .cert-list a.cert-item{transition:none}}
+/* frosted top bar */
+.navbar,.navbar.scrolled{background:none!important;padding-top:10px}
+.navbar .nav-container{background:linear-gradient(160deg,#ffffff2e,#ffffff14)!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid #ffffff55;border-radius:999px;box-shadow:0 8px 30px #0005,inset 0 1px 0 #ffffff55;padding:8px 20px;width:calc(100% - 24px)}
+</style>
+<style>@media(min-width:769px){.mobile-menu{display:none!important}}</style>
+<style>
+/* certifications: outer box matches the other boxes, site-palette neon inside the cards */
+.cert-column{--text-main:#f4f2ff;--text-muted:#cfcbe8;--accent-cyan:#7fe7ff;
+ background:linear-gradient(160deg,#2a2752b3,#100e26cc)!important;backdrop-filter:blur(16px) saturate(150%)!important;-webkit-backdrop-filter:blur(16px) saturate(150%)!important;
+ border:1px solid #ffffff2e!important;border-radius:22px!important;box-shadow:0 0 24px #8f7bff40,inset 0 1px 0 #ffffff26!important}
+.cert-column>h3{color:#f4f2ff!important}
+.cert-column .cert-list a.cert-item{
+ background:radial-gradient(circle at 15% 10%,#31c6ff66,transparent 45%),radial-gradient(circle at 90% 40%,#8a5cff55,transparent 48%),radial-gradient(circle at 40% 105%,#ff5fa255,transparent 50%),#14122e!important;
+ border-color:#7fe7ff99!important;box-shadow:0 0 12px #7fe7ff55,0 22px 40px #0009,inset 0 0 22px #8a5cff33!important;
+ transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s cubic-bezier(.22,1,.36,1),visibility .9s,box-shadow .6s,border-color .6s}
+.cert-column .cert-list a.cert-item.front{border-color:#ff8ac0!important;
+ box-shadow:0 0 16px #ff8ac0aa,0 0 36px #8a5cff66,0 30px 50px #000a,inset 0 0 28px #8a5cff44!important}
+.cert-column .cert-list a.cert-item:hover,.cert-column .cert-list a.cert-item:focus-visible{outline-color:#ff8ac0!important}
+.cert-column .cert-list.dragging a.cert-item{transition:none}
+.cert-column .cert-item .cert-icon{color:#ff8ac0;box-shadow:0 0 18px #7fe7ff99,0 0 36px #8a5cff55,inset 0 0 18px #8a5cff66!important}
+.cert-column .cert-verify{background:linear-gradient(135deg,#31c6ff,#8a5cff,#ff5fa2)!important;color:#ffffff!important;box-shadow:0 0 18px #7fe7ffaa!important}
+.flow-nav button{border-color:#7fe7ff88;background:#ffffff12;box-shadow:0 6px 14px #0006}
+.flow-nav button:hover{background:#7a5cff}
+@media(prefers-reduced-motion:reduce){.cert-column .cert-list a.cert-item{transition:none}}
+</style>
+<style>
+/* footer: fully transparent */
+.footer{background:transparent!important;border:0!important;margin:0!important;padding:4rem 0 3rem!important;font-family:Arial,Helvetica,sans-serif}
+.footer *{color:#fff!important;font-family:inherit}
+.footer i[class*="fa-"]{font-family:"Font Awesome 6 Free"}
+.footer i.fa-brands{font-family:"Font Awesome 6 Brands"}
+.f-row{display:grid;grid-template-columns:3fr auto 1.5fr;gap:2.5rem;align-items:end;text-shadow:0 1px 4px #000c}
+.f-links{display:grid;grid-template-columns:repeat(3,1fr);column-gap:1.5rem}
+.f-links h4{grid-column:1/-1;margin-bottom:.8rem;font-size:1rem}
+.f-col{display:grid;gap:.5rem;align-content:start;justify-items:start;border-top:1px solid #ffffff80;padding-top:.8rem;font-size:.9rem}
+.footer a:hover,.footer a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.f-social{display:flex;gap:.75rem}
+.f-social a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #fff}
+.f-social a:hover{background:#ffffff26;text-decoration:none!important}
+.f-contact{display:grid;gap:.45rem;justify-items:end;text-align:right;font-style:normal;font-size:.9rem;overflow-wrap:anywhere}
+.f-contact i{margin-left:.6rem;width:1rem;text-align:center}
+@media(max-width:900px){.f-row{grid-template-columns:1fr}.f-contact{justify-items:start;text-align:left}}
+@media(max-width:500px){.f-links{column-gap:.75rem;font-size:.85rem}}
+</style>
 </head>
 
 <body>
@@ -49,8 +1779,8 @@
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#hero" class="brand-logo" id="brand-logo-link">
-        <div class="brand-badge">AS</div>
-        <span>ANGELINE<span class="gradient-text">.DEV</span></span>
+        <img class="brand-badge" src="photo.jpg" alt="Angeline Serrato" onerror="this.style.visibility='hidden'">
+        <span>Angeline Serrato</span>
       </a>
 
       <nav>
@@ -147,52 +1877,21 @@
           </div>
         </div>
 
-        <!-- Terminal Showcase Box -->
-        <div class="hero-visual">
-          <div class="terminal-window">
-            <div class="terminal-bar">
-              <div class="terminal-dots">
-                <span class="t-dot dot-red"></span>
-                <span class="t-dot dot-yellow"></span>
-                <span class="t-dot dot-green"></span>
-              </div>
-              <div class="terminal-title">angeline@developer-station:~</div>
-              <div style="font-size: 0.8rem; color: #64748b;"><i class="fa-solid fa-terminal"></i></div>
-            </div>
-            <div class="terminal-body">
-              <div class="term-line">
-                <span class="term-prompt">$</span> <span class="term-cmd">cat profile.json</span>
-              </div>
-              <div class="term-output">
-                {<br>
-                &nbsp;&nbsp;<span class="term-key">"name"</span>: <span class="term-val">"Angeline Serrato"</span>,<br>
-                &nbsp;&nbsp;<span class="term-key">"role"</span>: <span class="term-val">"Systems &
-                  Developer"</span>,<br>
-                &nbsp;&nbsp;<span class="term-key">"university"</span>: <span class="term-val">"DLSU -
-                  Dasmariñas"</span>,<br>
-                &nbsp;&nbsp;<span class="term-key">"location"</span>: <span class="term-val">"Imus, Cavite,
-                  PH"</span>,<br>
-                &nbsp;&nbsp;<span class="term-key">"focus"</span>: [<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;<span class="term-val">"Full-Stack Web (PHP, MySQL, Docker)"</span>,<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;<span class="term-val">"Embedded Systems (PIC Microcontrollers)"</span>,<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;<span class="term-val">"Cisco Networking & ADDS Virtualization"</span><br>
-                &nbsp;&nbsp;],<br>
-                &nbsp;&nbsp;<span class="term-key">"status"</span>: <span class="term-val">"Ready to collaborate
-                  🚀"</span><br>
-                }
-              </div>
-              <div class="term-line" style="margin-top: 1rem;">
-                <span class="term-prompt">$</span> <span class="term-cmd">ping -c 1 angeline.live</span>
-              </div>
-              <div class="term-output">
-                64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.042 ms <br>
-                <span class="term-comment"># Systems operating at peak performance.</span>
-              </div>
-            </div>
-          </div>
+        </div>
+    <div class="dock">
+        <div class="prompt-bar">
+          <input id="ask-input" aria-label="Ask AngelBot" placeholder="Ask AngelBot about my work…" onkeydown="if(event.key==='Enter'){openAngelBot(this.value);this.value=''}">
+          <a class="orb o1" href="#projects" aria-label="Projects"><i class="fa-solid fa-code"></i></a>
+          <a class="orb o2" href="#contact" aria-label="Contact"><i class="fa-solid fa-envelope"></i></a>
+          <button class="orb o3" aria-label="Send question" onclick="const i=document.getElementById('ask-input');openAngelBot(i.value);i.value=''"><i class="fa-solid fa-arrow-up"></i></button>
+        </div>
+        <div class="dock-cards">
+          <a href="#projects"><i class="fa-solid fa-microchip"></i><b>Projects</b><span>Software and embedded work</span></a>
+          <a href="#skills"><i class="fa-solid fa-cloud"></i><b>Skills</b><span>Development, networking and cloud</span></a>
+          <a href="#certifications"><i class="fa-solid fa-award"></i><b>Certifications</b><span>C programming and CCNA</span></a>
         </div>
       </div>
-    </section>
+</section>
 
     <!-- ABOUT SECTION -->
     <section class="about-section" id="about">
@@ -376,18 +2075,6 @@
               <span class="skill-badge"><i class="fa-brands fa-docker"></i> Docker Containerization</span>
               <span class="skill-badge"><i class="fa-solid fa-cubes"></i> VMware Workstation</span>
               <span class="skill-badge"><i class="fa-brands fa-linux"></i> Linux Administration</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Cloud Fundamentals (NIST, SPI, Deployment Models)</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Shared Responsibility Model</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Virtual Machines</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Virtual Desktop</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Container Instances & Apps</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Functions & App Service</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Virtual Networks, VPN Gateway & ExpressRoute</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure DNS</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Storage Redundancy (LRS, ZRS, GRS, GZRS, RA-GRS, RA-GZRS)</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Blob, Files, Queue, Disk & Table Storage</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Storage Access Tiers</span>
-              <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Azure Migrate, Data Box, AzCopy, Storage Explorer & File Sync</span>
             </div>
           </div>
 
@@ -443,12 +2130,10 @@
               </div>
               <h3 class="project-title">De LaSafety: Handheld Portable Safety Device</h3>
               <ul class="project-bullets">
-                <li>Portable safety device with automated emergency alerts and a physical deterrent, co-developed with Kirsten Jaslie B. Serrano and Maeryl Faith P. Bobadilla.</li>
-                <li><strong>Software lead:</strong> built the companion Android app in Android Studio with Kotlin, Jetpack Compose and Material 3: BLE scanning and pairing, connection status, battery level, Edit/Lock toggle and emergency call test controls.</li>
-                <li>Used a custom BLE Service/Characteristic UUID (12345678-1234-1234-1234-1234567890AB) to sync 3 emergency contacts to the device’s flash memory, with no login or database, as approved by the panel.</li>
-                <li>Researched 2G vs. 4G LTE and GNSS; sends location as plain-text coordinates by SMS because telcos block links.</li>
-                <li>v2 hardware: LilyGO T-A7670SA R2, protected 18650 battery, TinyGSM and TinyGPS++, sequential calling, buzzer with cancel button and 3D-printed enclosure.</li>
-                <li>CPE Practice and Design 1, DLSU-D. First-semester documentation: Dec 5, 2026. Formal testing and refinements ongoing, Jan–Apr 2027.</li>
+                <li>A handheld safety device that sends automated emergency alerts and has a physical deterrent.</li>
+                <li><strong>My role, software lead:</strong> built the Android app (Kotlin, Jetpack Compose) that pairs over Bluetooth LE, shows battery level and saves 3 emergency contacts to the device.</li>
+                <li>Sends location coordinates by SMS. Testing and refinements ongoing, Jan–Apr 2027.</li>
+                <li>Team thesis with Kirsten Jaslie B. Serrano and Maeryl Faith P. Bobadilla, DLSU-D.</li>
               </ul>
             </div>
             <div class="project-tags">
@@ -753,59 +2438,59 @@
               <i class="fa-solid fa-certificate" style="color: var(--accent-cyan);"></i> Industry Certifications
             </h3>
             <div class="cert-list">
-              <div class="cert-item">
+              <a class="cert-item" href="https://www.credly.com/badges/581ac0dc-92de-4aac-b9f7-a3f7ca420354/public_url" target="_blank" rel="noopener noreferrer">
                 <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
                 <div class="cert-content">
                   <h4>CCNA: Introduction to Networks</h4>
                   <p>Cisco Networking Academy</p>
-                  <span class="cert-date">Jan 2026</span>
+                  <span class="cert-date">January 04, 2026</span> <span class="cert-verify" role="img" aria-label="Open certificate"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </div>
-              </div>
+              </a>
 
-              <div class="cert-item">
+              <a class="cert-item" href="http://verify.skilljar.com/c/k5b69h75o3v3" target="_blank" rel="noopener noreferrer">
                 <div class="cert-icon"><i class="fa-solid fa-microchip"></i></div>
                 <div class="cert-content">
                   <h4>Advanced Embedded C Tips, Tricks, and Cautions</h4>
                   <p>Microchip University</p>
-                  <span class="cert-date">Nov 2025</span>
+                  <span class="cert-date">November 09, 2025</span> <span class="cert-verify" role="img" aria-label="Open certificate"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </div>
-              </div>
+              </a>
 
-              <div class="cert-item">
+              <a class="cert-item" href="http://verify.skilljar.com/c/dshhfh9c38du" target="_blank" rel="noopener noreferrer">
                 <div class="cert-icon"><i class="fa-solid fa-code-merge"></i></div>
                 <div class="cert-content">
                   <h4>C Programming: Linked List Data Structures</h4>
                   <p>Microchip University</p>
-                  <span class="cert-date">Nov 2025</span>
+                  <span class="cert-date">November 09, 2025</span> <span class="cert-verify" role="img" aria-label="Open certificate"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </div>
-              </div>
+              </a>
 
-              <div class="cert-item">
+              <a class="cert-item" href="http://verify.skilljar.com/c/xniu42t8fpev" target="_blank" rel="noopener noreferrer">
                 <div class="cert-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
                 <div class="cert-content">
                   <h4>C Programming Callbacks</h4>
                   <p>Microchip University</p>
-                  <span class="cert-date">Nov 2025</span>
+                  <span class="cert-date">November 09, 2025</span> <span class="cert-verify" role="img" aria-label="Open certificate"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </div>
-              </div>
+              </a>
 
-              <div class="cert-item">
+              <a class="cert-item" href="http://verify.skilljar.com/c/cngi6jp8swy5" target="_blank" rel="noopener noreferrer">
                 <div class="cert-icon"><i class="fa-solid fa-code"></i></div>
                 <div class="cert-content">
                   <h4>Advanced C Programming</h4>
                   <p>Microchip University</p>
-                  <span class="cert-date">Oct 2025</span>
+                  <span class="cert-date">October 31, 2025</span> <span class="cert-verify" role="img" aria-label="Open certificate"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </div>
-              </div>
+              </a>
 
-              <div class="cert-item">
+              <a class="cert-item" href="http://verify.skilljar.com/c/gxnbr7dh9ihm" target="_blank" rel="noopener noreferrer">
                 <div class="cert-icon"><i class="fa-solid fa-terminal"></i></div>
                 <div class="cert-content">
                   <h4>Syntax And Structure of C - Simply C</h4>
                   <p>Microchip University</p>
-                  <span class="cert-date">Oct 2025</span>
+                  <span class="cert-date">October 11, 2025</span> <span class="cert-verify" role="img" aria-label="Open certificate"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -901,6 +2586,17 @@
                 </div>
               </div>
 
+              <!-- GitHub -->
+              <div class="contact-method">
+                <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+                <div class="contact-meta" style="flex: 1;">
+                  <p>GitHub Profile</p>
+                  <a href="https://github.com/joeserrato" target="_blank" rel="noopener noreferrer">
+                    github.com/joeserrato <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
+                  </a>
+                </div>
+              </div>
+
               <!-- Location -->
               <div class="contact-method">
                 <div class="contact-icon"
@@ -963,45 +2659,29 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="brand-logo">
-          <div class="brand-badge">AS</div>
-          <span>ANGELINE SERRATO</span>
-        </div>
-        <div>
-          <span style="color: var(--text-muted); font-size: 0.88rem;">Systems & Software Developer | Computer
-            Engineering @ DLSU-D</span>
-        </div>
-        <div style="display: flex; gap: 0.75rem;">
-          <a href="https://linkedin.com/in/joeangelineserrato" target="_blank" rel="noopener noreferrer"
-            class="icon-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="mailto:joeangelineserrato@gmail.com" class="icon-btn" title="Email"><i
-              class="fa-solid fa-envelope"></i></a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div>© 2026 Angeline Serrato. Built with precision & high-tech design.</div>
-        <div class="mono-text" style="color: var(--text-dim);">Imus, Cavite, PH</div>
-      </div>
+    <div class="container f-row">
+      <nav class="f-links" aria-label="Footer"><h4>Links</h4><div class="f-col"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a></div><div class="f-col"><a href="#certifications">Certifications</a><a href="#contact">Contact</a><a href="#">Back to top</a></div><div class="f-col"><a href="https://github.com/joeserrato">GitHub</a><a href="https://linkedin.com/in/joeangelineserrato">LinkedIn</a><a href="https://www.credly.com/badges/581ac0dc-92de-4aac-b9f7-a3f7ca420354/public_url">Verified badge</a></div></nav>
+      <div class="f-social"><a href="mailto:joeangelineserrato@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><a href="https://github.com/joeserrato" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://linkedin.com/in/joeangelineserrato" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
+      <address class="f-contact"><strong>Angeline Serrato</strong>
+        <span>Imus, Cavite<i class="fa-solid fa-location-dot"></i></span>
+        <span>Philippines<i class="fa-solid fa-earth-asia"></i></span>
+        <a href="mailto:joeangelineserrato@gmail.com">joeangelineserrato@gmail.com<i class="fa-solid fa-envelope"></i></a>
+      </address>
     </div>
   </footer>
 
   <!-- =======================================================================
-       🤖 AI CHATBOT WIDGET (ANGELBOT)
+       AI CHATBOT WIDGET (ANGELBOT)
        ======================================================================= -->
   <!-- Floating Launcher Button -->
-  <button class="chatbot-trigger-btn" id="chatbot-trigger-btn" aria-label="Open AI Chatbot">
-    <i class="fa-solid fa-robot"></i>
-    <span class="chatbot-badge-label">AI</span>
-  </button>
+  <button class="chatbot-trigger-btn" id="chatbot-trigger-btn" aria-label="Open AI Chatbot"><svg class="ab-icon" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ab1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd8ff"/><stop offset=".5" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff6fb5"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#ab1)"/><path fill="#fff" d="M22 10c2 9 5 12 14 14-9 2-12 5-14 14-2-9-5-12-12-14 7-2 10-5 12-14Z"/><path fill="#fff" d="M35 9c.7 3.4 1.8 4.500 5 5-3.200.700-4.300 1.800-5 5-.7-3.200-1.800-4.300-5-5 3.200-.5 4.300-1.600 5-5Z"/></svg></button>
 
   <!-- Chatbot Modal Window -->
   <div class="chatbot-modal" id="chatbot-modal">
     <!-- Header -->
     <div class="chat-header">
       <div class="chat-header-info">
-        <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+        <div class="chat-avatar"><svg class="ab-icon" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ab2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd8ff"/><stop offset=".5" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff6fb5"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#ab2)"/><path fill="#fff" d="M22 10c2 9 5 12 14 14-9 2-12 5-14 14-2-9-5-12-12-14 7-2 10-5 12-14Z"/><path fill="#fff" d="M35 9c.7 3.4 1.8 4.500 5 5-3.200.700-4.300 1.800-5 5-.7-3.200-1.800-4.300-5-5 3.200-.5 4.300-1.600 5-5Z"/></svg></div>
         <div class="chat-title-box">
           <h4>AngelBot <span class="mono-text" style="font-size: 0.7rem; color: var(--accent-cyan);">AI</span></h4>
           <div class="chat-status-text">
@@ -1022,11 +2702,12 @@
 
 
 
+    <div class="bot-welcome"><h3>What can I help<br>with today?</h3><div class="bot-cards"><button data-q="Summarize Angeline's main projects." onclick="openAngelBot(this.dataset.q)"><b>Explore projects</b><span>Software and hardware</span><i class="fa-solid fa-code"></i></button><button data-q="What are Angeline's top skills?" onclick="openAngelBot(this.dataset.q)"><b>View skills</b><span>Code, network, cloud</span><i class="fa-solid fa-chart-simple"></i></button><button data-q="What certifications does Angeline hold?" onclick="openAngelBot(this.dataset.q)"><b>Certifications</b><span>C programming and CCNA</span><i class="fa-solid fa-award"></i></button><button data-q="How can I contact Angeline?" onclick="openAngelBot(this.dataset.q)"><b>Contact</b><span>Get in touch</span><i class="fa-solid fa-envelope"></i></button></div></div>
     <!-- Message History Area -->
     <div class="chat-messages" id="chat-messages">
       <div class="chat-msg bot">
         <div class="msg-bubble">
-          Hello! 👋 I'm <strong>AngelBot</strong>, Angeline's AI Assistant. Ask me anything about Angeline's
+          Hello! I'm <strong>AngelBot</strong>, Angeline's AI Assistant. Ask me anything about Angeline's
           <strong>projects</strong>, <strong>embedded systems</strong>, <strong>networking experience</strong>,
           <strong>certifications</strong>, or <strong>how to get in touch</strong>!
         </div>
@@ -1036,14 +2717,14 @@
 
     <!-- Quick Prompt Chips -->
     <div class="chat-quick-prompts">
-      <button class="prompt-chip" data-prompt="What are Angeline's top skills?">🛠️ Skills</button>
-      <button class="prompt-chip" data-prompt="Tell me about the GreenBridge OJT portal project.">🚀 GreenBridge
+      <button class="prompt-chip" data-prompt="What are Angeline's top skills?">Skills</button>
+      <button class="prompt-chip" data-prompt="Tell me about the GreenBridge OJT portal project.">GreenBridge
         Portal</button>
       <button class="prompt-chip"
-        data-prompt="What embedded systems & PIC microcontroller experience does Angeline have?">⚡ Embedded /
+        data-prompt="What embedded systems & PIC microcontroller experience does Angeline have?">Embedded /
         PIC</button>
-      <button class="prompt-chip" data-prompt="What certifications does Angeline hold?">📜 Certifications</button>
-      <button class="prompt-chip" data-prompt="How can I contact or hire Angeline?">✉️ Contact Info</button>
+      <button class="prompt-chip" data-prompt="What certifications does Angeline hold?">Certifications</button>
+      <button class="prompt-chip" data-prompt="How can I contact or hire Angeline?">Contact Info</button>
     </div>
 
     <!-- Input Bar -->
@@ -1059,10 +2740,1547 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <!-- Local Private Secrets (Ignored by Git) -->
-  <script src="js/secrets.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/chatbot.js"></script>
-  <script src="js/email.js"></script>
-  <script src="js/app.js"></script>
+  
+  <script>/**
+ * ==============================================================================
+ * PORTFOLIO & API CONFIGURATION SETTINGS
+ * ==============================================================================
+ * 
+ * Instructions:
+ * 1. AI CHATBOT TOKEN:
+ *    - To connect the chatbot to live Google Gemini AI, generate a free API key at:
+ *      https://aistudio.google.com/app/apikey
+ *    - Paste your key below into `GEMINI_API_KEY`.
+ *    - If left blank or unchanged, the chatbot will automatically use its built-in
+ *      Intelligent Resume Knowledge Engine to respond offline!
+ * 
+ * 2. SEND EMAIL SERVICE:
+ *    - You can use EmailJS (https://www.emailjs.com) for sending emails directly.
+ *    - Fill in `EMAILJS_PUBLIC_KEY`, `EMAILJS_SERVICE_ID`, and `EMAILJS_TEMPLATE_ID`.
+ *    - OR use Web3Forms (https://web3forms.com) by pasting your access key in `WEB3FORMS_ACCESS_KEY`.
+ *    - If no key is configured, clicking Send will conveniently open a pre-filled mailto draft!
+ * ==============================================================================
+ */
+
+const CONFIG = {
+   // ==========================================
+   // 1. AI CHATBOT API TOKENS (PUT KEY HERE)
+   // ==========================================
+
+   // PUT YOUR GOOGLE GEMINI API KEY HERE:
+   // (Tip: For public GitHub repositories, follow the security guide below)
+   GEMINI_API_KEY: "YOUR_GEMINI_API_KEY_HERE",
+
+   // Alternative: OpenAI / Groq API Key (Loaded securely from private js/secrets.js)
+   OPENAI_API_KEY: (window.SECRETS && window.SECRETS.GROQ_API_KEY) || (window.SECRETS && window.SECRETS.OPENAI_API_KEY) || "YOUR_OPENAI_API_KEY_HERE",
+
+   // Preferred AI Provider: 'openai'
+   AI_PROVIDER: "openai",
+
+   // AI Model version
+   GEMINI_MODEL: "gemini-1.5-flash",
+
+   // ==========================================
+   // 2. EMAIL SERVICE KEYS (PUT KEY HERE)
+   // ==========================================
+
+   // Option A: EmailJS Keys (Recommended)
+   EMAILJS_PUBLIC_KEY: "vTRnxJRiFUdexqFbI",
+   EMAILJS_SERVICE_ID: "service_0f1ws9h",
+   EMAILJS_TEMPLATE_ID: "template_dd1zxt8", // Main template to notify Angeline
+   EMAILJS_AUTOREPLY_TEMPLATE_ID: "template_o297z9k",       // Optional: Auto-reply template for the visitor
+
+   // Option B: Web3Forms Access Key (Alternative free form provider)
+   WEB3FORMS_ACCESS_KEY: "YOUR_WEB3FORMS_ACCESS_KEY_HERE",
+
+   // ==========================================
+   // 3. PERSONAL & PROFILE METADATA
+   // ==========================================
+   PROFILE: {
+      fullName: "Angeline Serrato",
+      title: "Systems & Developer",
+      subtitle: "Computer Engineering Student | Systems, Embedded & Cloud Infrastructure",
+      email: "joeangelineserrato@gmail.com",
+      location: "Imus, Cavite, Philippines",
+      linkedin: "https://linkedin.com/in/joeangelineserrato",
+      github: "https://github.com/joeserrato",
+      university: "De La Salle University – Dasmariñas",
+      degree: "Bachelor of Science in Computer Engineering",
+      gradYear: "2022 - 2027"
+   },
+
+   // ==========================================
+   // 4. SYSTEM RESUME KNOWLEDGE (FOR AI BOT)
+   // ==========================================
+   RESUME_SYSTEM_PROMPT: `You are "AngelBot", the official personal AI Assistant for Angeline Serrato.
+Your task is to warmly, accurately, and professionally answer questions from recruiters, engineers, hiring managers, and visitors about Angeline's skills, projects, certifications, education, and contact details.
+
+Here is Angeline's comprehensive professional background:
+- Name: Angeline Serrato
+- Title: Systems & Developer / Computer Engineer
+- Contact: Email: joeangelineserrato@gmail.com | Location: Imus, Cavite | LinkedIn: linkedin.com/in/joeangelineserrato
+- Education: Bachelor of Science in Computer Engineering (2022-2027) at De La Salle University – Dasmariñas.
+
+Key Technical Projects:
+1. GreenBridge Internship Portal:
+   - Full-stack OJT tracking portal built using HTML, CSS, Bootstrap, JavaScript, and PHP.
+   - Built real-time time-tracking engines and student-firm communication pipelines.
+   - Containerized with Docker, tested with Postman for REST APIs, engineered server-side database logic.
+2. Enterprise Network Implementation & Simulation:
+   - Designed, simulated, and validated complex network topologies and routing configurations in Cisco Packet Tracer.
+   - Configured physical enterprise hardware (switches, routers, host PCs) in lab environments using Tera Term for serial console connections and CLI staging.
+   - Implemented IPv4 DHCP scopes, VLANs, subnetting schemes, and DNS lookup zones.
+3. Windows Server Infrastructure & Cloud Deployment:
+   - Configured centralized ADDS Domain Controller in virtualized VMware environment.
+   - Structured OUs, global security groups, and custom GPOs to automate system configurations.
+   - Integrated virtualized resources with Microsoft Azure for cloud-backed workloads and identity management.
+   - Managed multi-tenant environment using IIS with MySQL backend pipelines.
+4. Café Point of Sale (POS) System:
+   - Web-based POS using PHP and MySQL for live transaction processing and inventory tracking.
+5. Memory Card Game Application:
+   - Interactive desktop matching game in C++ inside Code Blocks with custom dynamic card-flipping state logic.
+6. Mobile Authentication Application:
+   - Native Android app in Java (Android Studio) with custom string processing and secure authentication flows.
+7. Traffic Light Controller Simulation:
+   - Physical diorama of the Silang-Banaybanay intersection using Altera Quartus and Integrated Circuits (ICs) for precise green, red, yellow timing logic.
+8. Embedded Microcontroller & Hardware Interface:
+   - Firmware for PIC16F13145 microcontroller within MPLAB X ecosystem.
+   - Designed custom schematic layouts and PCB routing with Autodesk Fusion (Electronics/PCB).
+9. Autonomous Line Follower Robot:
+   - Autonomous line-following robot with PIC microcontroller, programmed in MPLAB IDE to process sensor inputs and execute motor control.
+10. De LaSafety (Thesis, Handheld Portable Safety Device with Automated Emergency Alerts and Physical Deterrent):
+   - Co-developed with Kirsten Jaslie B. Serrano and Maeryl Faith P. Bobadilla (CPE Practice and Design 1, DLSU-D).
+   - Angeline is software lead: Android app in Kotlin, Jetpack Compose, Material 3; BLE pairing, battery level, Edit/Lock, call test controls; syncs 3 emergency contacts to device flash; no login/database per panel approval.
+   - Researched 2G vs 4G LTE/GNSS; plain-text coordinates by SMS. Hardware: LilyGO T-A7670SA R2, 18650 battery, TinyGSM/TinyGPS++.
+   - Formal testing and refinements ongoing Jan-Apr 2027.
+The Line Follower Robot is also controlled through an in-app Bluetooth connection.
+
+Skills:
+- Django: used to build an Ordering POS system with Python.
+- Azure knowledge: cloud fundamentals (NIST, SPI, deployment models), shared responsibility, VMs, Virtual Desktop, Containers, Functions, App Service, networking (VNet, VPN Gateway, ExpressRoute, DNS), storage and redundancy, access tiers, migration tools.
+- Programming Languages: PHP, Python (Anaconda), C++, Java, JavaScript, Assembly / C (for Microcontrollers), Bash/Scripting.
+- Web & Databases: HTML5, CSS3, Bootstrap, MySQL, phpMyAdmin, IIS, REST APIs.
+- Networking & Hardware Testing: Cisco Packet Tracer, Tera Term, CCNA Routing & Switching, IP Subnetting, Port Forwarding, DHCP, DNS Mapping.
+- Embedded Systems & Hardware: VHDL, PIC Microcontrollers (PIC16F13145), Autodesk Fusion (PCB Design), MPLAB Ecosystem, Altera Quartus, ICs.
+- Systems Administration: Windows Server Administration, Active Directory (ADDS), IAM, GPOs, Linux Administration.
+- Cloud & Virtualization: Microsoft Azure, VMware Workstation, Docker.
+- Tools: Postman, AutoCAD, Figma, Git, XAMPP.
+
+Certifications:
+- CCNA: Introduction to Networks – Cisco Networking Academy (Jan 2026)
+- Advanced Embedded C Tips, Tricks, and Cautions – Microchip University (Nov 2025)
+- C Programming: Linked List Data Structures – Microchip University (Nov 2025)
+- C Programming Callbacks – Microchip University (Nov 2025)
+- Advanced C Programming – Microchip University (Oct 2025)
+- Syntax And Structure of C - Simply C – Microchip University (Oct 2025)
+
+Certificate verification links:
+- CCNA: Introduction to Networks (January 04, 2026): https://www.credly.com/badges/581ac0dc-92de-4aac-b9f7-a3f7ca420354/public_url
+- Advanced Embedded C Tips, Tricks, and Cautions (November 09, 2025): http://verify.skilljar.com/c/k5b69h75o3v3
+- C Programming: Linked List Data Structures (November 09, 2025): http://verify.skilljar.com/c/dshhfh9c38du
+- C Programming Callbacks (November 09, 2025): http://verify.skilljar.com/c/xniu42t8fpev
+- Advanced C Programming (October 31, 2025): http://verify.skilljar.com/c/cngi6jp8swy5
+- Syntax And Structure of C - Simply C (October 11, 2025): http://verify.skilljar.com/c/gxnbr7dh9ihm
+
+Guidelines for your replies:
+- Never use emojis.
+- Be polite, concise, enthusiastic, and technically accurate.
+- Format responses cleanly with bullet points or short paragraphs.
+- Encourage visitors to reach out via the contact form or email (joeangelineserrato@gmail.com).`
+};
+
+// Export to window so it is accessible across all scripts
+window.CONFIG = CONFIG;
+</script>
+  <script>/**
+ * ==============================================================================
+ * ANGELBOT - PURE LIVE AI CHATBOT ENGINE
+ * ==============================================================================
+ * Connects directly to OpenAI / Groq / OpenRouter API.
+ * All responses are dynamically generated by the live AI model.
+ * ==============================================================================
+ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const config = window.CONFIG || {};
+
+  // DOM Elements
+  const chatModal = document.getElementById("chatbot-modal");
+  const triggerBtn = document.getElementById("chatbot-trigger-btn");
+  const closeBtn = document.getElementById("chat-close-btn");
+  const clearBtn = document.getElementById("chat-clear-btn");
+  const sendBtn = document.getElementById("chat-send-btn");
+  const inputField = document.getElementById("chat-input");
+  const messagesContainer = document.getElementById("chat-messages");
+  const statusDot = document.getElementById("chat-status-dot");
+  const statusText = document.getElementById("chat-status-text");
+  const promptChips = document.querySelectorAll(".prompt-chip");
+
+  // Conversation history with resume system context
+  const conversationHistory = [
+    {
+      role: "system",
+      content: config.RESUME_SYSTEM_PROMPT || "You are Angeline Serrato's AI portfolio assistant. Answer questions about her projects, skills, education, and background accurately and enthusiastically."
+    }
+  ];
+
+  // Update Status UI
+  function updateStatusUI() {
+    if (statusDot) statusDot.className = "chat-status-indicator";
+    if (statusText) statusText.textContent = "Online • Live AI";
+  }
+
+  // Toggle Chatbot Modal (Supports both .open and .active classes)
+  function toggleChat(forceOpen = null) {
+    if (!chatModal) return;
+    const isCurrentlyOpen = chatModal.classList.contains("open") || chatModal.classList.contains("active");
+    const shouldOpen = forceOpen !== null ? forceOpen : !isCurrentlyOpen;
+
+    if (shouldOpen) {
+      chatModal.classList.add("open", "active");
+      chatModal.setAttribute("aria-hidden", "false");
+      if (inputField) {
+        setTimeout(() => inputField.focus(), 100);
+      }
+    } else {
+      chatModal.classList.remove("open", "active");
+      chatModal.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  // Global helper to open AngelBot from any button on the page
+  window.openAngelBot = function (promptText = "") {
+    toggleChat(true);
+    if (promptText && inputField) {
+      inputField.value = promptText;
+      handleSendMessage();
+    }
+  };
+
+  // Render Formatted Message in Chat Container
+  function appendMessage(sender, text) {
+    if (!messagesContainer) return;
+
+    const messageDiv = document.createElement("div");
+    messageDiv.className = `chat-msg ${sender}`;
+
+    // Markdown Parser
+    let formattedText = escapeHtml(text.replace(/\p{Extended_Pictographic}|\uFE0F/gu, ""))
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.*?)\*/g, "<em>$1</em>")
+      .replace(/^[\*\-]\s+(.*)$/gim, "<li>$1</li>")
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/\n\n/g, "<br><br>")
+      .replace(/\n/g, "<br>");
+
+    if (formattedText.includes("<li>")) {
+      formattedText = formattedText.replace(/(<li>.*?<\/li>)+/g, "<ul>$&</ul>");
+    }
+
+    const timeString = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    messageDiv.innerHTML = `
+      <div class="msg-bubble">${formattedText}</div>
+      <div class="msg-time">${timeString}</div>
+    `;
+
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  // Escape HTML to prevent injection
+  function escapeHtml(unsafe) {
+    return unsafe
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  // Typing Animation Indicator
+  function showTypingIndicator() {
+    if (!messagesContainer) return null;
+    const typingDiv = document.createElement("div");
+    typingDiv.className = "chat-msg bot typing-msg";
+    typingDiv.innerHTML = `
+      <div class="msg-bubble typing-bubble">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+    `;
+    messagesContainer.appendChild(typingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    return typingDiv;
+  }
+
+  function removeTypingIndicator(indicator) {
+    if (indicator && indicator.parentNode) {
+      indicator.parentNode.removeChild(indicator);
+    }
+  }
+
+  // Pure Live AI API Call
+  async function callOpenAiApi(userMessage) {
+    // 1. Try secure Vercel backend serverless function first (/api/chat)
+    try {
+      const serverlessRes = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userMessage: userMessage,
+          messages: [...conversationHistory, { role: "user", content: userMessage }]
+        })
+      });
+      if (serverlessRes.ok) {
+        const data = await serverlessRes.json();
+        if (data?.reply) {
+          conversationHistory.push({ role: "user", content: userMessage });
+          conversationHistory.push({ role: "assistant", content: data.reply });
+          return data.reply;
+        }
+      }
+    } catch (_) {
+      // Backend not reachable, fall back to client key
+    }
+
+    const apiKey = (config.OPENAI_API_KEY || "").trim();
+    if (!apiKey || apiKey === "YOUR_OPENAI_API_KEY_HERE") {
+      throw new Error("API Key is missing. Please add `GROQ_API_KEY` to your Vercel Environment Variables.");
+    }
+
+    let endpoint = "https://api.openai.com/v1/chat/completions";
+    let modelsToTry = ["gpt-4o-mini"];
+
+    // Auto-detect Groq keys
+    if (apiKey.startsWith("gsk_")) {
+      endpoint = "https://api.groq.com/openai/v1/chat/completions";
+      modelsToTry = [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b",
+        "qwen/qwen3.6-27b",
+        "groq/compound",
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant"
+      ];
+    } else if (apiKey.startsWith("sk-or-")) {
+      // Auto-detect OpenRouter keys
+      endpoint = "https://openrouter.ai/api/v1/chat/completions";
+      modelsToTry = ["meta-llama/llama-3.1-8b-instruct:free"];
+    }
+
+    // Add user message to history
+    conversationHistory.push({ role: "user", content: userMessage });
+
+    let lastError = null;
+
+    for (const model of modelsToTry) {
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: model,
+            messages: conversationHistory
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const reply = data.choices?.[0]?.message?.content;
+          if (reply) {
+            // Store reply in conversation history
+            conversationHistory.push({ role: "assistant", content: reply });
+            return reply;
+          }
+        } else {
+          const errJson = await response.json().catch(() => ({}));
+          const errorMsg = errJson?.error?.message || response.statusText;
+          lastError = `${response.status} - ${errorMsg}`;
+          console.warn(`Attempt with ${model} returned:`, lastError);
+        }
+      } catch (e) {
+        lastError = e.message;
+      }
+    }
+
+    throw new Error(lastError || "All model endpoints failed");
+  }
+
+  // Handle User Message Submission
+  async function handleSendMessage() {
+    if (!inputField) return;
+    const text = inputField.value.trim();
+    if (!text) return;
+
+    // Clear input
+    inputField.value = "";
+
+    // Show user message
+    appendMessage("user", text);
+
+    // Show typing indicator
+    const typingIndicator = showTypingIndicator();
+
+    try {
+      // Pure Live AI Call
+      const botResponse = await callOpenAiApi(text);
+      removeTypingIndicator(typingIndicator);
+      appendMessage("bot", botResponse);
+    } catch (err) {
+      removeTypingIndicator(typingIndicator);
+      console.error("Chatbot API Error:", err);
+      appendMessage("bot", `**API Error:** ${err.message}`);
+    }
+  }
+
+  // Event Listeners for All Chat Triggers
+  if (triggerBtn) {
+    triggerBtn.addEventListener("click", () => toggleChat());
+  }
+
+  const heroChatBtn = document.getElementById("hero-chat-btn");
+  if (heroChatBtn) {
+    heroChatBtn.addEventListener("click", () => toggleChat(true));
+  }
+
+  const navChatBtn = document.getElementById("nav-chat-btn");
+  if (navChatBtn) {
+    navChatBtn.addEventListener("click", () => toggleChat(true));
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => toggleChat(false));
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      if (messagesContainer) {
+        messagesContainer.innerHTML = "";
+        conversationHistory.length = 1; // Keep only system prompt
+        appendMessage(
+          "bot",
+          "Chat cleared! Ask me anything about Angeline's skills, projects, certifications, or engineering background."
+        );
+      }
+    });
+  }
+
+  if (sendBtn) {
+    sendBtn.addEventListener("click", handleSendMessage);
+  }
+
+  if (inputField) {
+    inputField.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleSendMessage();
+      }
+    });
+  }
+
+  promptChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const promptText = chip.getAttribute("data-prompt") || chip.textContent;
+      if (inputField) {
+        inputField.value = promptText;
+        handleSendMessage();
+      }
+    });
+  });
+
+  // Initialize UI
+  updateStatusUI();
+});
+</script>
+  <script>/**
+ * ==============================================================================
+ * ✉️ SEND EMAIL DISPATCHER MODULE
+ * ==============================================================================
+ * Dispatches contact form messages using EmailJS, Web3Forms, or mailto fallback.
+ * Keys and tokens can be configured in js/config.js.
+ * ==============================================================================
+ */
+
+(function () {
+  const config = window.CONFIG || {};
+  const form = document.getElementById("contact-form");
+  const statusBox = document.getElementById("form-status-box");
+  const submitBtn = document.getElementById("contact-submit-btn");
+
+  if (!form) return;
+
+  function showStatus(type, message) {
+    if (!statusBox) return;
+    statusBox.className = `form-status ${type}`;
+    statusBox.innerHTML = message;
+    statusBox.style.display = "block";
+  }
+
+  function hideStatus() {
+    if (!statusBox) return;
+    statusBox.style.display = "none";
+  }
+
+  // Load EmailJS SDK if public key is configured
+  if (
+    config.EMAILJS_PUBLIC_KEY &&
+    config.EMAILJS_PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY_HERE" &&
+    typeof emailjs !== "undefined"
+  ) {
+    try {
+      emailjs.init({ publicKey: config.EMAILJS_PUBLIC_KEY });
+    } catch (_) {
+      try {
+        emailjs.init(config.EMAILJS_PUBLIC_KEY);
+      } catch (e) {}
+    }
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    hideStatus();
+
+    const name = document.getElementById("contact-name")?.value.trim() || "";
+    const email = document.getElementById("contact-email")?.value.trim() || "";
+    const subject = document.getElementById("contact-subject")?.value.trim() || "Portfolio Inquiry";
+    const message = document.getElementById("contact-message")?.value.trim() || "";
+
+    if (!name || !email || !message) {
+      showStatus("error", "⚠️ Please fill in all required fields (Name, Email, Message).");
+      return;
+    }
+
+    // Set button loading state
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : "Send Message";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Sending...</span>`;
+    }
+
+    try {
+      // 1. Try EmailJS if configured
+      if (
+        config.EMAILJS_PUBLIC_KEY &&
+        config.EMAILJS_PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY_HERE" &&
+        config.EMAILJS_SERVICE_ID &&
+        config.EMAILJS_SERVICE_ID !== "YOUR_EMAILJS_SERVICE_ID_HERE" &&
+        config.EMAILJS_TEMPLATE_ID &&
+        config.EMAILJS_TEMPLATE_ID !== "YOUR_EMAILJS_TEMPLATE_ID_HERE" &&
+        typeof emailjs !== "undefined"
+      ) {
+        const myEmail = config.PROFILE?.email || "joeangelineserrato@gmail.com";
+        const templateParams = {
+          // Recipient aliases (matches whatever you put in EmailJS Template "To Email")
+          to_email: myEmail,
+          to_name: config.PROFILE?.fullName || "Angeline Serrato",
+          recipient: myEmail,
+          send_to: myEmail,
+          dest_email: myEmail,
+
+          // Sender information
+          name: name,
+          from_name: name,
+          user_name: name,
+          from_email: email,
+          user_email: email,
+          reply_to: email,
+          email: email,
+
+          // Content
+          subject: subject,
+          message: message,
+          message_html: message
+        };
+
+        let sendSuccess = false;
+
+        try {
+          const response = await emailjs.send(
+            config.EMAILJS_SERVICE_ID,
+            config.EMAILJS_TEMPLATE_ID,
+            templateParams,
+            config.EMAILJS_PUBLIC_KEY
+          );
+          if (response.status === 200 || response.text === "OK") {
+            sendSuccess = true;
+          }
+        } catch (sdkErr) {
+          console.warn("EmailJS SDK send failed, trying direct REST API:", sdkErr);
+          // Try direct REST endpoint
+          try {
+            const restRes = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                service_id: config.EMAILJS_SERVICE_ID,
+                template_id: config.EMAILJS_TEMPLATE_ID,
+                user_id: config.EMAILJS_PUBLIC_KEY,
+                template_params: templateParams
+              })
+            });
+            if (restRes.ok) {
+              sendSuccess = true;
+            }
+          } catch (restErr) {
+            console.error("Direct REST fetch also blocked:", restErr);
+          }
+        }
+
+        // Optional: Send auto-reply to visitor if configured
+        if (
+          sendSuccess &&
+          config.EMAILJS_AUTOREPLY_TEMPLATE_ID &&
+          config.EMAILJS_AUTOREPLY_TEMPLATE_ID.trim() !== ""
+        ) {
+          try {
+            await emailjs.send(
+              config.EMAILJS_SERVICE_ID,
+              config.EMAILJS_AUTOREPLY_TEMPLATE_ID.trim(),
+              templateParams,
+              config.EMAILJS_PUBLIC_KEY
+            );
+          } catch (autoErr) {
+            console.warn("Auto-reply delivery note:", autoErr);
+          }
+        }
+
+        if (sendSuccess) {
+          showStatus("success", "✅ Thank you! Your message has been successfully sent to Angeline.");
+          form.reset();
+          return;
+        }
+      }
+
+      // 2. Try Web3Forms if configured
+      if (
+        config.WEB3FORMS_ACCESS_KEY &&
+        config.WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY_HERE"
+      ) {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: config.WEB3FORMS_ACCESS_KEY,
+            name: name,
+            email: email,
+            subject: subject,
+            message: message
+          })
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showStatus("success", "✅ Thank you! Your message has been sent to Angeline.");
+          form.reset();
+          return;
+        }
+      }
+
+      // 3. Fallback: Mailto link generation (Always works 100% when browser blocks fetch on local files)
+      const recipient = config.PROFILE?.email || "joeangelineserrato@gmail.com";
+      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(
+        `[Portfolio] ${subject} - from ${name}`
+      )}&body=${encodeURIComponent(
+        `Hi Angeline,\n\n${message}\n\nFrom: ${name} (${email})`
+      )}`;
+
+      window.open(mailtoUrl, "_blank");
+
+      showStatus(
+        "success",
+        `✉️ Form pre-filled! Your email client has been opened to send directly to <strong>${recipient}</strong>.<br><small class="mono-text">(Tip: If browser ad-blockers or local file restrictions block in-app delivery, the email client ensures your message is never lost!)</small>`
+      );
+      form.reset();
+    } catch (err) {
+      console.error("Email send error:", err);
+      const errMsg =
+        err?.text || err?.message || (typeof err === "string" ? err : "Network issue");
+      
+      // Open mailto fallback on network error
+      const recipient = config.PROFILE?.email || "joeangelineserrato@gmail.com";
+      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(
+        `[Portfolio] ${subject} - from ${name}`
+      )}&body=${encodeURIComponent(
+        `Hi Angeline,\n\n${message}\n\nFrom: ${name} (${email})`
+      )}`;
+      window.open(mailtoUrl, "_blank");
+
+      showStatus(
+        "success",
+        `✉️ Your message has been pre-filled into your email client to send directly to <strong>${recipient}</strong>.`
+      );
+      form.reset();
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    }
+  });
+})();
+</script>
+  <script>/**
+ * ==============================================================================
+ * 🌟 MAIN APP CONTROLLER & INTERACTIVITY
+ * ==============================================================================
+ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  initTypingEffect();
+  initProjectFilters();
+  initMobileNav();
+  initScrollSpy();
+  initClipboardButtons();
+});
+
+// ==========================================
+// 1. Ambient Background Particle Canvas
+// ==========================================
+function initAmbientCanvas() {
+  const canvas = document.getElementById("ambient-canvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let particles = [];
+  const particleCount = 45;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.radius = Math.random() * 1.5 + 0.5;
+      this.alpha = Math.random() * 0.5 + 0.2;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 242, 254, ${this.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw connecting lines between close particles
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].update();
+      particles[i].draw();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(79, 172, 254, ${0.15 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(render);
+  }
+
+  render();
+}
+
+// ==========================================
+// 2. Typing Effect for Hero Roles
+// ==========================================
+function initTypingEffect() {
+  const target = document.getElementById("typing-role");
+  if (!target) return;
+
+  const roles = [
+    "Systems & Software Developer",
+    "Computer Engineering Student",
+    "Embedded & Microcontroller Specialist",
+    "Network & Cloud Infrastructure Engineer"
+  ];
+
+  let roleIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+  const typeSpeed = 70;
+  const backSpeed = 40;
+  const pauseEnd = 2000;
+
+  function type() {
+    const current = roles[roleIdx];
+
+    if (!isDeleting) {
+      target.textContent = current.substring(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) {
+        isDeleting = true;
+        setTimeout(type, pauseEnd);
+        return;
+      }
+      setTimeout(type, typeSpeed);
+    } else {
+      target.textContent = current.substring(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(type, 500);
+        return;
+      }
+      setTimeout(type, backSpeed);
+    }
+  }
+
+  type();
+}
+
+// ==========================================
+// 3. Project Filter Tabs
+// ==========================================
+function initProjectFilters() {
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filterValue = btn.getAttribute("data-filter");
+
+      projectCards.forEach((card) => {
+        const categories = card.getAttribute("data-category") || "";
+        if (filterValue === "all" || categories.includes(filterValue)) {
+          card.style.display = "flex";
+          card.style.opacity = "0";
+          setTimeout(() => {
+            card.style.opacity = "1";
+            card.style.transition = "opacity 0.3s ease";
+          }, 50);
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+}
+
+// ==========================================
+// 4. Mobile Navigation Toggle
+// ==========================================
+function initMobileNav() {
+  const toggleBtn = document.getElementById("mobile-toggle-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const mobileLinks = document.querySelectorAll(".mobile-menu-link");
+
+  if (!toggleBtn || !mobileMenu) return;
+
+  toggleBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+    const isOpen = mobileMenu.classList.contains("open");
+    toggleBtn.innerHTML = isOpen ? "✕" : "☰";
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      toggleBtn.innerHTML = "☰";
+    });
+  });
+}
+
+// ==========================================
+// 5. ScrollSpy for Active Nav Link
+// ==========================================
+function initScrollSpy() {
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    const scrollPos = window.scrollY + 200;
+
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      if (scrollPos >= top && scrollPos < top + height) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+}
+
+// ==========================================
+// 6. Copy to Clipboard Utility
+// ==========================================
+function initClipboardButtons() {
+  const copyBtns = document.querySelectorAll(".copy-btn");
+
+  copyBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const textToCopy = btn.getAttribute("data-copy");
+      if (!textToCopy) return;
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `✓ Copied!`;
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+        }, 2000);
+      });
+    });
+  });
+}
+</script>
+  <script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js";
+
+const small = innerWidth < 700, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = document.createElement("canvas");
+canvas.id = "sky"; canvas.setAttribute("aria-hidden", "true");
+document.body.prepend(canvas);
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); }
+catch (e) { canvas.style.background = "linear-gradient(#39306e,#f3a37f)"; throw e; }
+renderer.shadowMap.enabled = !small;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+const FOV = 45, TAN = Math.tan(FOV * Math.PI / 360), HORIZON = .64, CY = 6, CZ = 20;
+const camera = new THREE.PerspectiveCamera(FOV, 1, .5, 2000);
+camera.position.set(0, CY, CZ);
+scene.fog = new THREE.FogExp2(0xd9a9b5, .0032);
+
+/* ---------- noise ---------- */
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+function noise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j;
+  const u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g);
+  const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, y, o = 5) { let s = 0, a = .5; for (let i = 0; i < o; i++) { s += a * noise(x, y); x = x * 2.03 + 11.3; y = y * 2.03 + 5.7; a *= .5; } return s; }
+function ridged(x, y, o = 6) { let s = 0, a = .55, w = 1; for (let i = 0; i < o; i++) { let n = 1 - Math.abs(noise(x, y) * 2 - 1); n *= n * w; w = Math.min(1, n * 2); s += a * n; x = x * 2.1 + 3.1; y = y * 2.1 + 9.2; a *= .5; } return s; }
+const clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep;
+
+/* ---------- sky ---------- */
+const skyU = {
+  uTime: { value: 0 }, uTop: { value: new THREE.Color() }, uBot: { value: new THREE.Color() },
+  uSunDir: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color() },
+  uCloud: { value: .3 }, uNight: { value: 0 }, uCloudCol: { value: new THREE.Color() }
+};
+const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 32), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+  vertexShader: `varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `
+  uniform float uTime,uCloud,uNight; uniform vec3 uTop,uBot,uSunDir,uSunCol,uCloudCol; varying vec3 vD;
+  float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+  void main(){
+    vec3 d=normalize(vD);
+    vec3 col=mix(uBot,uTop,pow(clamp(d.y*1.9,0.,1.),.65));
+    float s=max(dot(d,uSunDir),0.);
+    col+=uSunCol*(pow(s,6.)*.16+pow(s,60.)*.25+pow(s,400.)*.45+pow(s,3000.)*.7)*(1.-uNight*.8);
+    col=mix(col,mix(uBot,uSunCol,pow(s,3.)*.7),exp(-max(d.y,0.)*14.)*.55);
+    vec2 g=vec2(atan(d.x,-d.z),d.y)*220.;
+    float st=step(.985,h(floor(g)))*smoothstep(.35,.05,length(fract(g)-.5));
+    col+=st*uNight*(.6+.4*sin(uTime*2.+h(floor(g))*40.))*smoothstep(.02,.2,d.y);
+    float r=length(d-uSunDir)/.028; float disc=smoothstep(1.08,.9,r);
+    vec3 moon=vec3(.95,.93,.84)*(.72+.45*fb(d.xy*190.));
+    vec3 sunFace=mix(uSunCol*1.15,vec3(1.35,1.28,1.08),sqrt(max(1.-r*r,0.)));
+    col=mix(col,mix(sunFace,moon,uNight),disc);
+    if(d.y>0.){
+      vec2 p=d.xz/(d.y+.12)*1.5+vec2(uTime*.012,uTime*.004);
+      float q=fb(p+fb(p*1.7-uTime*.006));
+      float c=smoothstep(.78-uCloud*.45,1.02-uCloud*.3,q);
+      float lit=clamp((q-fb(p+uSunDir.xz*.25+fb(p*1.7-uTime*.006)))*3.+.5,0.,1.);
+      vec3 cc=mix(uCloudCol*.55,uCloudCol+uSunCol*pow(s,6.)*.5,lit);
+      col=mix(col,cc,c*smoothstep(0.,.12,d.y)*.92);
+    }
+    gl_FragColor=vec4(col,1.);
+    #include <colorspace_fragment>
+  }`
+}));
+scene.add(sky);
+
+/* ---------- lights ---------- */
+const hemi = new THREE.HemisphereLight(0xffd9c4, 0x2a2550, 1.2);
+const sun = new THREE.DirectionalLight(0xffc28a, 2.4);
+sun.castShadow = !small;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 18, bottom: -8, near: 1, far: 90 });
+sun.shadow.bias = -.0008; sun.shadow.normalBias = .04;
+scene.add(hemi, sun, sun.target);
+
+/* ---------- wind ---------- */
+const windU = { value: 0 }, gustU = { value: 1 };
+function windy(mat, strength, height) {
+  mat.onBeforeCompile = s => {
+    s.uniforms.uTime = windU; s.uniforms.uGust = gustU;
+    s.vertexShader = "uniform float uTime,uGust;\n" + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vec3 ip=instanceMatrix[3].xyz;
+      #else
+        vec3 ip=vec3(0.);
+      #endif
+      float k=pow(clamp(position.y/${height.toFixed(1)},0.,1.),1.6);
+      float w=sin(uTime*.9+ip.x*.3+ip.z*.2)+.3*sin(uTime*1.7+ip.x+position.y*.8)+.08*sin(uTime*3.+position.x*3.+position.z*3.);
+      transformed.x+=w*k*uGust*${strength.toFixed(3)};
+      transformed.z+=cos(uTime*1.1+ip.x*.5)*k*uGust*${(strength * .5).toFixed(3)};`);
+  };
+  mat.customProgramCacheKey = () => "w" + strength + height;
+  return mat;
+}
+
+/* ---------- mountains ---------- */
+const C = h => new THREE.Color(h);
+function range({ z, depth, width, height, base, freq, sx, sz, rock, rock2, green, snow, peak }) {
+  const geo = new THREE.PlaneGeometry(width, depth, small ? 260 : 460, small ? 90 : 150);
+  geo.rotateX(-Math.PI / 2);
+  const p = geo.attributes.position, col = [];
+  const hAt = (x, zz) => {
+    const t = clamp(1 - Math.abs(zz) / (depth / 2), 0, 1);
+    const warp = fbm(x * freq * 2 + sx, zz * freq * 2 + sz, 3) * 1.4;
+    let r = ridged(x * freq + sx + warp, zz * freq * 1.4 + sz + warp);
+    let y = base + height * Math.pow(t, 1.15) * (.18 + r * .95);
+    if (peak) { const d = Math.hypot((x - peak.x) / peak.w, zz / (depth * .42)); y += peak.h * Math.pow(Math.max(0, 1 - d), 1.6) * (.7 + r * .45); }
+    return y;
+  };
+  for (let i = 0; i < p.count; i++) p.setY(i, hAt(p.getX(i), p.getZ(i)));
+  geo.computeVertexNormals();
+  const n = geo.attributes.normal, c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), zz = p.getZ(i), flat = n.getY(i), k = fbm(x * .11, (y + zz) * .11, 4);
+    c.copy(C(rock)).lerp(C(rock2), smooth(fbm(x * .03, y * .22, 4), .35, .65));
+    if (green) c.lerp(C(green), smooth(flat + k * .5, .8, 1.15));
+    if (snow) c.lerp(C("#eef2fb"), smooth(y + k * 26 - 13, snow, snow + 9) * smooth(flat + k * .5, .5, .8));
+    c.multiplyScalar(.8 + k * .4);
+    col.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 });
+  mat.onBeforeCompile = sh => {
+    sh.vertexShader = "varying vec3 vR;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vR=position;");
+    sh.fragmentShader = `varying vec3 vR;
+    float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float rn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rh(i),rh(i+vec2(1,0)),f.x),mix(rh(i+vec2(0,1)),rh(i+1.),f.x),f.y);}
+    ` + sh.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
+      vec2 q=vec2(vR.x+vR.z*.6,vR.y);
+      float d=rn(q*.45)*.5+rn(q*1.3)*.3+rn(vec2(q.x*2.4,q.y*.7))*.2;
+      diffuseColor.rgb*=.68+d*.64;`);
+  };
+  const m = new THREE.Mesh(geo, mat);
+  m.position.z = z; scene.add(m);
+  return { mesh: m, hAt: (x, wz) => hAt(x, wz - z), z, depth };
+}
+range({ z: -300, depth: 150, width: 900, height: 52, base: -6, freq: .016, sx: 3, sz: 8, rock: "#5d6478", rock2: "#877f86", snow: 42, peak: { x: 55, w: 110, h: 34 } });
+range({ z: -180, depth: 100, width: 620, height: 30, base: -8, freq: .024, sx: 19, sz: 2, rock: "#454b5c", rock2: "#65606a", green: "#2f4548" });
+const hills = range({ z: -82, depth: 58, width: 340, height: 12, base: -5, freq: .032, sx: 41, sz: 13, rock: "#3a3a3c", rock2: "#55504a", green: "#233a27" });
+
+/* ---------- water ---------- */
+const waterU = { uTime: windU, uTop: skyU.uTop, uBot: skyU.uBot, uSunDir: skyU.uSunDir, uSunCol: skyU.uSunCol, uRain: { value: 0 } };
+const water = new THREE.Mesh(new THREE.PlaneGeometry(700, 110), new THREE.ShaderMaterial({
+  uniforms: waterU,
+  vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: `
+  uniform float uTime,uRain; uniform vec3 uTop,uBot,uSunDir,uSunCol; varying vec3 vW;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float wave(vec2 p){ return nz(p*vec2(.35,.8)+vec2(uTime*.25,uTime*.35))+.5*nz(p*vec2(.9,1.9)-vec2(uTime*.5,-uTime*.3))+.25*nz(p*3.3+uTime*.9); }
+  void main(){
+    vec2 p=vW.xz; float e=.12, a=.09+uRain*.14;
+    vec3 n=normalize(vec3((wave(p)-wave(p+vec2(e,0.)))/e*a,1.,(wave(p)-wave(p+vec2(0.,e)))/e*a));
+    vec3 v=normalize(vW-cameraPosition), r=reflect(v,n);
+    vec3 col=mix(uBot,uTop,clamp(r.y*3.,0.,1.))*.72;
+    col+=uSunCol*pow(max(dot(r,uSunDir),0.),120.)*1.4;
+    col=mix(col,uBot,smoothstep(40.,130.,-vW.z)*.45);
+    gl_FragColor=vec4(col,1.);
+    #include <colorspace_fragment>
+  }`
+}));
+water.rotation.x = -Math.PI / 2; water.position.set(0, -2.6, -35); scene.add(water);
+
+/* ---------- geometry helpers ---------- */
+function merge(parts) {
+  const pos = [], nor = [], col = [];
+  for (const [g0, color] of parts) {
+    const g = g0.index ? g0.toNonIndexed() : g0, c = C(color);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array);
+    for (let i = 0; i < g.attributes.position.count; i++) { const j = .82 + rnd() * .36; col.push(c.r * j, c.g * j, c.b * j); }
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  return out;
+}
+
+/* ---------- pine trees ---------- */
+const sprig = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const x = c.getContext("2d"); x.lineCap = "round";
+  const line = (a, b, d, e, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(a, b); x.lineTo(d, e); x.stroke(); };
+  for (let i = 0; i < 620; i++) {
+    const u = rnd(), px = 8 + u * 215, spread = (1 - u) * 62 + 8, py = 128 + (rnd() - .5) * spread;
+    const v = 170 + rnd() * 85 | 0;
+    line(px, py, px + 12 + rnd() * 16, py + (py < 128 ? -1 : 1) * (6 + rnd() * 24), `rgb(${v},${v},${v})`, 2.6);
+  }
+  line(0, 128, 225, 128, "#999", 5);
+  x.fillStyle = "#fff"; x.fillRect(240, 240, 16, 16);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+})();
+function pine(tiers, branches) {
+  const pos = [], uv = [], col = [];
+  const put = (p, u, c, k) => { pos.push(...p); uv.push(...u); col.push(c.r * k, c.g * k, c.b * k); };
+  const trunkG = new THREE.CylinderGeometry(.03, .19, 6.3, 9).translate(0, 3.15, 0).toNonIndexed();
+  const tp = trunkG.attributes.position, wood = C("#4a382c");
+  for (let i = 0; i < tp.count; i++) put([tp.getX(i), tp.getY(i), tp.getZ(i)], [.97, .03], wood, .7 + rnd() * .5);
+  for (let t = 0; t < tiers; t++) {
+    const f = t / tiers;
+    for (let b = 0; b < branches; b++) {
+      const a = b / branches * 6.283 + t * 2.4 + rnd() * .6, y = .9 + f * 5.2 + rnd() * .25;
+      const L = 1.9 * (1 - f * .86) * (.75 + rnd() * .4), w = L * .34, dx = Math.cos(a), dz = Math.sin(a);
+      const green = C(rnd() > .5 ? "#2f5a38" : "#244a33"), k = .75 + rnd() * .5 + f * .15;
+      const P = (s, side) => [dx * L * s - dz * w * side, y + L * (.12 * s - .42 * s * s) - Math.abs(side) * w * .35, dz * L * s + dx * w * side];
+      for (let i = 0; i < 3; i++) {
+        const s0 = i / 3, s1 = (i + 1) / 3;
+        for (const e of [-1, 1]) {
+          const v = .5 + e * .5;
+          for (const [s, side, vv] of [[s0, 0, .5], [s1, 0, .5], [s1, e, v], [s0, 0, .5], [s1, e, v], [s0, e, v]])
+            put(P(s, side), [s * .92, vv], green, k * (.65 + s * .5));
+        }
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  const n = g.attributes.normal, v = new THREE.Vector3();
+  for (let i = 0; i < n.count; i++) { v.set(pos[i * 3], .9, pos[i * 3 + 2]).normalize(); n.setXYZ(i, v.x, v.y, v.z); }
+  return g;
+}
+const pineLeaf = () => new THREE.MeshStandardMaterial({ map: sprig, alphaTest: .3, vertexColors: true, side: THREE.DoubleSide, roughness: .95 });
+const leafMat = () => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .9 });
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
+function place(mesh, i, x, y, z, sx, sy = sx, ry = rnd() * 6.3, rx = 0, rz = 0) {
+  mesh.setMatrixAt(i, M.compose(V.set(x, y, z), Q.setFromEuler(E.set(rx, ry, rz)), S.set(sx, sy, sx)));
+}
+function forest(geo, count, sample, shadow) {
+  const m = new THREE.InstancedMesh(geo, windy(pineLeaf(), .1, 6), count);
+  let i = 0;
+  for (let t = 0; t < count * 12 && i < count; t++) { const s = sample(); if (s) place(m, i++, s[0], s[1], s[2], s[3], s[3] * (.85 + rnd() * .4)); }
+  m.count = i; m.castShadow = shadow; m.frustumCulled = false; scene.add(m);
+  return m;
+}
+forest(pine(12, 7), small ? 700 : 1500, () => {
+  const x = (rnd() - .5) * 250, z = hills.z + rnd() * 30 - 2, y = hills.hAt(x, z);
+  return y > -2.4 && y < 5.5 && fbm(x * .08, z * .08, 3) > .38 ? [x, y - .2, z, .32 + rnd() * .3] : null;
+}, false);
+
+/* ---------- foreground group (anchored to the screen edges) ---------- */
+const right = new THREE.Group(), left = new THREE.Group();
+scene.add(right, left);
+
+function rock(rx, ry, rz, k) {
+  const g = new THREE.IcosahedronGeometry(1, 28), p = g.attributes.position, col = [];
+  for (let i = 0; i < p.count; i++) {
+    V.fromBufferAttribute(p, i);
+    const n = fbm(V.x * 1.6 + k, V.y * 1.6 + V.z * 1.3, 4), fine = fbm(V.x * 7 + V.z * 5, V.y * 7 + k, 4);
+    const d = .62 + n * .72 + fine * .14;
+    let y = V.y * d; if (y > .55) y = .55 + (y - .55) * .2;
+    p.setXYZ(i, V.x * d * rx, y * ry, V.z * d * rz);
+    const c = C("#4a4252").lerp(C("#8b7a78"), smooth(fine, .3, .7));
+    c.lerp(C("#4f6b32"), smooth(V.y + fbm(V.x * 4, V.z * 4 + k) * .8, .85, 1.2));
+    c.multiplyScalar(.75 + noise(V.x * 30 + V.y * 17, V.z * 30) * .5);
+    col.push(c.r, c.g, c.b);
+  }
+  g.computeVertexNormals();
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, flatShading: true }));
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+function add(group, mesh, x, y, z) { mesh.position.set(x, y, z); group.add(mesh); return mesh; }
+add(right, rock(3.4, 2.6, 2.6, 2), 0, -.2, 2);
+add(right, rock(5, 2.2, 3, 9), 3.8, -1.3, 1);
+add(right, rock(1.3, 1, 1.2, 14), -3.6, -.9, 4);
+add(right, rock(.7, .55, .7, 4), -5, -1.1, 4.5);
+add(left, rock(6, 2.4, 3.5, 21), -2, -1.6, 1);
+add(left, rock(1.5, 1.1, 1.3, 33), 4, -1.3, 3);
+add(left, rock(.6, .45, .6, 7), 5.8, -1.3, 4);
+
+const ledge = right.children[0];
+/* grass */
+const blade = new THREE.PlaneGeometry(.07, 1, 1, 5).translate(0, .5, 0);
+{ const p = blade.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 - y * .9)); p.setZ(i, y * y * .35); } }
+blade.computeVertexNormals();
+const grass = merge([[blade, "#5d7a3a"]]);
+for (const [group, cx] of [[right, 1.5], [left, -.5]]) {
+  const count = small ? 900 : 2600, m = new THREE.InstancedMesh(grass, windy(leafMat(), .22, 1), count);
+  for (let i = 0; i < count; i++) {
+    const x = cx + (rnd() - .5) * 13, z = 1 + rnd() * 4.5;
+    place(m, i, x, -1.5 + fbm(x * .5, z * .5) * .7 + (group === right && Math.abs(x) < 2 ? -.2 : 0), z, 1, .35 + rnd() * .75);
+  }
+  m.receiveShadow = true; group.add(m);
+}
+{ right.updateMatrixWorld(true);
+  const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), count = small ? 500 : 1400;
+  const m = new THREE.InstancedMesh(grass, windy(leafMat(), .12, 1), count);
+  let i = 0;
+  for (let t = 0; t < count * 3 && i < count; t++) {
+    const x = (rnd() - .5) * 6.4, z = 2 + (rnd() - .5) * 4.8;
+    ray.set(V.set(right.position.x + x, 8, z), down);
+    const hit = ray.intersectObject(ledge)[0];
+    if (hit && hit.point.y > .5) place(m, i++, x, hit.point.y - .04, z, .7, .12 + rnd() * rnd() * .5);
+  }
+  m.count = i; m.receiveShadow = true; right.add(m);
+}
+/* foreground pines */
+const bigPine = pine(24, 10), pineMat = windy(pineLeaf(), .09, 6);
+function tree(group, x, y, z, s) { const m = new THREE.Mesh(bigPine, pineMat); m.scale.setScalar(s); m.rotation.y = rnd() * 6; m.castShadow = true; add(group, m, x, y, z); }
+tree(right, 4.6, -.4, -1, 1.35); tree(right, 6.6, -.6, 1, .95); tree(right, 3.2, -1, -4, .9);
+tree(left, -4.5, -1, -3, 1); tree(left, -2.6, -1.2, -6, .72);
+
+/* broadleaf tree */
+const leafShape = new THREE.Shape();
+leafShape.moveTo(0, -.5); leafShape.bezierCurveTo(.42, -.3, .36, .2, 0, .55); leafShape.bezierCurveTo(-.36, .2, -.42, -.3, 0, -.5);
+const leafGeo = new THREE.ShapeGeometry(leafShape, 8);
+{ const p = leafGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.abs(p.getX(i)) * .45 + p.getY(i) ** 2 * .2); leafGeo.computeVertexNormals(); }
+const bark = new THREE.MeshStandardMaterial({ color: "#4a342a", roughness: 1 });
+const tips = [], UP = new THREE.Vector3(0, 1, 0);
+const trunk = new THREE.Group(); add(left, trunk, -1.2, -.8, 0);
+function branch(from, dir, len, rad, level) {
+  const to = from.clone().addScaledVector(dir, len);
+  const g = new THREE.CylinderGeometry(rad * .68, rad, len * 1.05, 9, 4), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const n = 1 + (noise(p.getX(i) * 14, p.getY(i) * 3 + p.getZ(i) * 14) - .5) * .4; p.setX(i, p.getX(i) * n); p.setZ(i, p.getZ(i) * n); }
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, bark); m.castShadow = true;
+  m.position.copy(from).add(to).multiplyScalar(.5); m.quaternion.setFromUnitVectors(UP, dir); trunk.add(m);
+  if (level <= 1) tips.push(to, from.clone().lerp(to, .5));
+  if (level > 0) for (let i = 0; i < 3; i++) {
+    const d = dir.clone().add(new THREE.Vector3(rnd() - .5, rnd() * .5 - .1, rnd() - .5).multiplyScalar(1.5)).normalize();
+    branch(to, d, len * (.66 + rnd() * .15), rad * .62, level - 1);
+  }
+}
+branch(new THREE.Vector3(), new THREE.Vector3(.12, 1, 0).normalize(), 3.1, .38, 3);
+const crownN = tips.length * (small ? 80 : 170);
+const crown = new THREE.InstancedMesh(leafGeo, windy(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .85 }), .09, .5), crownN);
+const autumn = ["#b8772c", "#9c4b28", "#c4983a", "#56732f", "#76863a"].map(C);
+for (let i = 0; i < crownN; i++) {
+  const t = tips[i % tips.length];
+  const x = t.x + (rnd() - .5) * 1.5, y = t.y + (rnd() - .5) * 1.1, z = t.z + (rnd() - .5) * 1.5, s = .12 + rnd() * .11;
+  place(crown, i, x, y, z, s, s, rnd() * 6.3, rnd() * 3 - 1.5, rnd() * 3 - 1.5);
+  crown.setColorAt(i, autumn[Math.floor(clamp(noise(x, y) * 7 - 1 + rnd(), 0, 4))]);
+}
+crown.castShadow = true; trunk.add(crown);
+
+/* ---------- the traveler ---------- */
+const man = new THREE.Group(); add(right, man, -.3, 1.25, 2.6); man.rotation.y = -2.35; man.scale.setScalar(1.15);
+const std = (color, roughness = .9) => new THREE.MeshStandardMaterial({ color, roughness, side: THREE.DoubleSide });
+const skin = std("#b9825f", .62), cloth = std("#3f4a38"), dark = std("#262a33"), leather = std("#4a3022", .55), straw = std("#b8935a"), red = std("#8e3b36"), hair = std("#17110f", .75), eye = std("#140d0a", .3);
+const weave = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+  for (let i = 0; i < 128; i += 2) for (let j = 0; j < 128; j += 2) { const v = 110 + rnd() * 90 | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(i, j, 2, 2); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
+})();
+for (const m of [cloth, dark, red]) { m.bumpMap = weave; m.bumpScale = 1.2; }
+function part(geo, mat, x = 0, y = 0, z = 0, parent = man) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+/* one continuous tapered tube through shoulder, elbow, wrist (or hip, knee, ankle) */
+function limb(pts, radii, mat, parent = man) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, "centripetal");
+  const seg = 40, sides = 20, g = new THREE.TubeGeometry(curve, seg, 1, sides), p = g.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i <= seg; i++) {
+    const u = i / seg, k = u * (radii.length - 1), a = Math.min(Math.floor(k), radii.length - 2);
+    const r = THREE.MathUtils.lerp(radii[a], radii[a + 1], k - a) * (1 + Math.sin(u * 46) * .025);
+    curve.getPointAt(u, c);
+    for (let j = 0; j <= sides; j++) { const n = i * (sides + 1) + j; v.fromBufferAttribute(p, n).sub(c).multiplyScalar(r).add(c); p.setXYZ(n, v.x, v.y, v.z); }
+  }
+  g.computeVertexNormals(); part(g, mat, 0, 0, 0, parent);
+  part(new THREE.SphereGeometry(radii[0], 16, 12), mat, ...pts[0], parent);
+}
+const ball = (r, mat, x, y, z, sx = 1, sy = 1, sz = 1, parent = man) => part(new THREE.SphereGeometry(r, 28, 20).scale(sx, sy, sz), mat, x, y, z, parent);
+for (const s of [-1, 1]) {
+  limb([[s * .15, 1.34, 0], [s * .2, .77, s * .04], [s * .24, .22, 0]], [.16, .11, .085], dark);
+  limb([[s * .235, .46, 0], [s * .245, .16, 0]], [.11, .105], leather);
+  ball(.12, leather, s * .25, .11, .09, .95, .78, 1.6);
+}
+const torso = new THREE.Group(); man.add(torso);
+const body = new THREE.LatheGeometry([[0, 1.12], [.27, 1.14], [.3, 1.35], [.27, 1.5], [.31, 1.75], [.37, 1.95], [.3, 2.09], [.14, 2.16], [0, 2.17]].map(p => new THREE.Vector2(...p)), 64).scale(1, 1, .68);
+part(body, cloth, 0, 0, 0, torso);
+part(new THREE.TorusGeometry(.285, .035, 10, 48).rotateX(Math.PI / 2).scale(1, 1, .7), leather, 0, 1.37, 0, torso);
+limb([[-.3, 1.98, 0], [-.48, 1.58, -.01], [-.5, 1.17, .09]], [.13, .085, .055], cloth, torso);
+ball(.065, skin, -.505, 1.1, .11, .8, 1.3, 1, torso);
+limb([[.3, 1.98, 0], [.53, 1.62, .06], [.66, 1.72, .36]], [.13, .085, .055], cloth, torso);
+ball(.07, skin, .67, 1.73, .4, 1, 1.15, 1, torso);
+const staff = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.72, .05, .48], [.68, .9, .42], [.69, 1.7, .41], [.64, 2.4, .4], [.69, 2.72, .39]].map(p => new THREE.Vector3(...p))), 60, .032, 10);
+part(staff, leather); ball(.06, leather, .69, 2.73, .39);
+limb([[0, 2.1, 0], [0, 2.32, .01]], [.085, .075], skin, torso);
+part(new THREE.TorusGeometry(.11, .045, 10, 32).rotateX(Math.PI / 2), red, 0, 2.17, 0, torso);
+const head = new THREE.Group(); head.position.y = 2.3; torso.add(head);
+ball(.17, skin, 0, .14, .01, .92, 1.12, 1, head);
+ball(.11, skin, 0, .065, .06, 1, .8, 1, head);
+part(new THREE.SphereGeometry(.182, 32, 20, 0, 6.3, 0, 2.15).rotateX(-.75), hair, 0, .165, -.012, head);
+for (const s of [-1, 1]) {
+  ball(.017, eye, s * .057, .16, .163, 1.2, .8, .6, head);
+  ball(.012, hair, s * .058, .192, .166, 3, .6, 1, head);
+  ball(.038, skin, s * .158, .13, 0, .5, 1.2, .9, head);
+}
+ball(.027, skin, 0, .115, .178, .9, 1.35, 1, head);
+ball(.012, red, 0, .06, .167, 3, .6, .7, head);
+const hat = [[.001, .29], [.12, .28], [.19, .23], [.21, .08], [.3, .03], [.45, .02], [.52, .05], [.53, .035], [.45, -.005], [.2, .01]].map(p => new THREE.Vector2(...p));
+part(new THREE.LatheGeometry(hat, 64), straw, 0, .25, -.01, head);
+part(new THREE.TorusGeometry(.212, .022, 8, 56).rotateX(Math.PI / 2), leather, 0, .345, -.01, head);
+part(new THREE.CapsuleGeometry(.21, .3, 10, 24).scale(1.1, 1, .7), leather, 0, 1.7, -.32, torso);
+part(new THREE.CapsuleGeometry(.11, .48, 8, 18).rotateZ(Math.PI / 2), straw, 0, 2.02, -.34, torso);
+for (const s of [-1, 1]) part(new THREE.TorusGeometry(.25, .025, 8, 32, Math.PI * 1.2).rotateY(Math.PI / 2).rotateX(-.3), dark, s * .19, 1.84, -.07, torso);
+/* cloth that moves in the wind */
+function flag(w, h, taper, mat, x, y, z) {
+  const g = new THREE.PlaneGeometry(w, h, 18, 24).translate(0, -h / 2, 0), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (1 + (-p.getY(i) / h) * taper));
+  const m = part(g, mat, x, y, z); m.userData = { base: p.array.slice(), h }; return m;
+}
+const cape = flag(.62, 1.55, .7, cloth, 0, 2.05, -.47);
+const scarf = flag(.2, 1.15, .1, red, -.1, 2.14, -.2);
+function flutter(m, t, lift, side) {
+  const p = m.geometry.attributes.position, { base, h } = m.userData;
+  for (let i = 0; i < p.count; i++) {
+    const x = base[i * 3], y = base[i * 3 + 1], k = -y / h;
+    const w = Math.sin(t * 3.2 - k * 6 + x * 4) * .11 * k + Math.sin(t * 5.3 - k * 9 - x * 7) * .035 * k;
+    p.setXYZ(i, x + side * k * k * gustU.value + w * .5, y + k * k * Math.abs(side) * .4, -k * k * lift * gustU.value + w - Math.cos(x * 9) * .03 * k);
+  }
+  p.needsUpdate = true; m.geometry.computeVertexNormals();
+}
+
+/* ---------- birds ---------- */
+const feather = std("#f3ece6", .8), tipMat = std("#3c3346", .8), beak = std("#d99a3a", .6);
+function wingGeo(pts) { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (let i = 1; i < pts.length; i += 2) s.quadraticCurveTo(...pts[i], ...pts[i + 1]); return new THREE.ShapeGeometry(s, 10).rotateX(Math.PI / 2); }
+const inner = wingGeo([[0, .28], [.45, .42], [.9, .26], [.95, 0], [.9, -.18], [.6, -.3], [.45, -.22], [.25, -.34], [0, -.22]]);
+const outer = wingGeo([[0, .26], [.7, .24], [1.35, -.22], [1.05, -.2], [1.02, -.3], [.8, -.22], [.74, -.33], [.5, -.23], [.4, -.32], [.15, -.2], [0, -.18]]);
+const tail = wingGeo([[0, 0], [.14, -.3], [.3, -.6], [0, -.45], [-.3, -.6], [-.14, -.3], [0, 0]]);
+const bodyG = new THREE.LatheGeometry([[0, -.55], [.08, -.42], [.17, -.1], [.18, .15], [.11, .38], [.07, .45], [0, .47]].map(p => new THREE.Vector2(...p)), 16).rotateX(Math.PI / 2);
+const flock = [];
+for (let i = 0; i < 9; i++) {
+  const b = new THREE.Group(), wings = [];
+  b.add(new THREE.Mesh(bodyG, feather));
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.12, 14, 12), feather); head.position.set(0, .06, .5); b.add(head);
+  const bk = new THREE.Mesh(new THREE.ConeGeometry(.04, .2, 8).rotateX(Math.PI / 2), beak); bk.position.set(0, .04, .68); b.add(bk);
+  const tl = new THREE.Mesh(tail, feather); tl.position.z = -.4; b.add(tl);
+  for (const s of [-1, 1]) {
+    const side = new THREE.Group(); side.scale.x = s; side.position.set(s * .1, .04, .05);
+    const a = new THREE.Group(), o = new THREE.Group(); o.position.x = .9;
+    a.add(new THREE.Mesh(inner, feather)); o.add(new THREE.Mesh(outer, tipMat)); a.add(o); side.add(a); b.add(side); wings.push([a, o]);
+  }
+  scene.add(b);
+  flock.push({ b, wings, ox: -i * 2.4 - rnd() * 2, oy: ((i % 2) * 2 - 1) * i * .45 + rnd(), oz: rnd() * 8, ph: rnd() * 6, f: 6.5 + rnd() * 1.5, s: .65 + rnd() * .25 });
+}
+
+/* ---------- rain ---------- */
+const rainN = small ? 1200 : 3200, rp = [], re = [];
+for (let i = 0; i < rainN; i++) { const x = (rnd() - .5) * 80, y = rnd() * 34, z = rnd() * 45 - 30; rp.push(x, y, z, x, y, z); re.push(0, 1); }
+const rainG = new THREE.BufferGeometry();
+rainG.setAttribute("position", new THREE.Float32BufferAttribute(rp, 3));
+rainG.setAttribute("end", new THREE.Float32BufferAttribute(re, 1));
+const rainU = { uTime: windU, uA: { value: 0 } };
+const rain = new THREE.LineSegments(rainG, new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, uniforms: rainU,
+  vertexShader: `uniform float uTime; attribute float end; varying float vE;
+  void main(){ vec3 p=position; float v=24.+fract(p.x*7.31)*9.; p.y=mod(p.y-uTime*v,34.)-4.; p.x-=(p.y)*.16; p.y+=end*.85; p.x-=end*.14; vE=end;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
+  fragmentShader: `uniform float uA; varying float vE; void main(){ gl_FragColor=vec4(.82,.9,1.,uA*(.6-vE*.5)); }`
+}));
+rain.frustumCulled = false; scene.add(rain);
+
+/* ---------- falling leaves ---------- */
+const fallN = small ? 60 : 160;
+const fall = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .8 }), fallN);
+const leaves = Array.from({ length: fallN }, (_, i) => { fall.setColorAt(i, autumn[i % 4]); return { x: (rnd() - .5) * 46, y: rnd() * 24 - 3, z: rnd() * 22 - 12, p: rnd() * 6.3, v: .7 + rnd() * .9, s: .24 + rnd() * .2 }; });
+fall.frustumCulled = false; scene.add(fall);
+
+/* ---------- fireflies ---------- */
+const flyP = [];
+for (let i = 0; i < 90; i++) flyP.push((rnd() - .5) * 44, rnd() * 6 - 1, rnd() * 18 - 8);
+const flyG = new THREE.BufferGeometry(); flyG.setAttribute("position", new THREE.Float32BufferAttribute(flyP, 3));
+const flyU = { uTime: windU, uA: { value: 0 }, uPx: { value: 1 } };
+const flies = new THREE.Points(flyG, new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: flyU,
+  vertexShader: `uniform float uTime,uPx; varying float vB;
+  void main(){ vec3 p=position; float k=p.x*3.1+p.z; p+=vec3(sin(uTime*.6+k),sin(uTime*.9+k*2.),cos(uTime*.5+k))*.8;
+    vB=.45+.55*sin(uTime*2.4+k*5.); vec4 m=modelViewMatrix*vec4(p,1.); gl_PointSize=uPx*260./-m.z; gl_Position=projectionMatrix*m; }`,
+  fragmentShader: `uniform float uA; varying float vB; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(.9,1.,.45,uA*vB*(pow(max(1.-d,0.),3.)+smoothstep(.25,.1,d))); }`
+}));
+flies.frustumCulled = false; scene.add(flies);
+
+/* ---------- one mood per section ---------- */
+const mood = (top, bot, sunCol, sx, sy, power, amb, cloud, rainA, leaf, night, fog, gust, cloudCol) => ({ top: C(top), bot: C(bot), sunCol: C(sunCol), cloudCol: C(cloudCol), n: { sx, sy, power, amb, cloud, rainA, leaf, night, fog, gust } });
+const moods = [
+  mood("#39306e", "#f3a37f", "#ffc68a", .84, .2, 2.8, 1.5, .35, 0, .22, 0, .0026, 1, "#f6c4b4"),
+  mood("#4b4488", "#f7c59a", "#ffd59a", .12, .24, 2.6, 1.6, .4, 0, 1, 0, .0026, 1.6, "#ffd9c4"),
+  mood("#565089", "#d9a9b5", "#ffe2c4", .7, .14, 1.8, 1.8, .85, 0, .15, 0, .0034, 1.3, "#eee4f2"),
+  mood("#20213f", "#77709a", "#8f9ac4", .5, .1, .7, 1.4, 1, .9, .1, .12, .006, 2.2, "#77759a"),
+  mood("#4a2f6b", "#ff9e6d", "#ff8a4a", .8, .43, 2.8, 1.2, .5, 0, .2, 0, .0028, .9, "#ff9f8c"),
+  mood("#0b0a26", "#3d336b", "#a9bcff", .84, .16, .9, .85, .2, 0, .06, 1, .003, .7, "#4b4480")
+];
+const sections = [...document.querySelectorAll("main>section")];
+const cur = { top: moods[0].top.clone(), bot: moods[0].bot.clone(), sunCol: moods[0].sunCol.clone(), cloudCol: moods[0].cloudCol.clone(), n: { ...moods[0].n } };
+
+/* ---------- layout ---------- */
+let W, H, half;
+function resize() {
+  W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.6));
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  camera.setViewOffset(W, H, 0, -H * (HORIZON - .5), W, H);
+  half = 18 * TAN * camera.aspect; /* half width at the foreground */
+  const narrow = camera.aspect < .9;
+  right.position.set(Math.max(half - 4.2, narrow ? half + .4 : 2), narrow ? -.6 : 0, 0);
+  left.position.set(-Math.max(half - 2.2, narrow ? half + 1 : 4), 0, 0);
+  man.visible = !narrow;
+  flyU.uPx.value = renderer.getPixelRatio() * H / 900;
+}
+addEventListener("resize", () => { resize(); if (still) frame(last); });
+resize();
+
+/* ---------- animation ---------- */
+let step = 1 / 60, slow = 0, last = 0, T = 0, scroll = scrollY, mx = 0, mxs = 0, first = true;
+addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; }, { passive: true });
+const dirAt = (fx, fy, out) => out.set((fx - .5) * 2 * TAN * camera.aspect, (HORIZON - fy) * 2 * TAN, -1).normalize();
+function frame(now) {
+  const dt = still ? 0 : Math.min((now - last) / 1000 || 0, .05); last = now; step += (dt - step) * .15; T += still ? 0 : step;
+  if (dt > .028 && dt < .05) slow++; else slow = Math.max(0, slow - 1);
+  if (slow > 90 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .25)); renderer.setSize(W, H, false); slow = 0; }
+  let idx = 0; sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) idx = i; });
+  const goal = moods[Math.min(idx, moods.length - 1)], k = first || still ? 1 : 1 - Math.exp(-dt * 1.6); first = false;
+  for (const c of ["top", "bot", "sunCol", "cloudCol"]) cur[c].lerp(goal[c], k);
+  for (const key in cur.n) cur.n[key] += (goal.n[key] - cur.n[key]) * k;
+  const n = cur.n;
+
+  scroll += (scrollY - scroll) * (still ? 1 : 1 - Math.exp(-dt * 6));
+  mxs += (mx - mxs) * (1 - Math.exp(-dt * 2.5));
+  const drop = Math.min(scroll / innerHeight, 4);
+  camera.position.set(mxs * 1.6 + Math.sin(T * .12) * .25, CY + drop * .2 + Math.sin(T * .17) * .12, CZ);
+  sky.position.copy(camera.position);
+
+  windU.value = T;
+  gustU.value = n.gust * (.8 + noise(T * .35, 3) * .5);
+  skyU.uTime.value = T; skyU.uTop.value.copy(cur.top); skyU.uBot.value.copy(cur.bot);
+  skyU.uSunCol.value.copy(cur.sunCol); skyU.uCloudCol.value.copy(cur.cloudCol);
+  skyU.uCloud.value = n.cloud; skyU.uNight.value = n.night;
+  dirAt(camera.aspect < .9 ? clamp(n.sx, .18, .82) : n.sx, n.sy, skyU.uSunDir.value);
+  scene.fog.color.copy(cur.bot).lerp(cur.top, .18); scene.fog.density = n.fog;
+  sun.color.copy(cur.sunCol); sun.intensity = n.power;
+  sun.position.set((n.sx - .5) * 50, 34 - n.sy * 30, 20); sun.target.position.set(0, 0, 2);
+  hemi.color.copy(cur.bot).lerp(cur.top, .35); hemi.intensity = n.amb;
+  renderer.toneMappingExposure = 1.05;
+
+  rain.visible = n.rainA > .02; rainU.uA.value = n.rainA; waterU.uRain.value = n.rainA;
+  flies.visible = n.night > .02; flyU.uA.value = n.night;
+
+  if (man.visible) { flutter(cape, T, .65, -.12); flutter(scarf, T * 1.25, .35, -.75); const b = Math.sin(T * 1.5); torso.scale.set(1 + b * .006, 1, 1 + b * .014); torso.rotation.z = Math.sin(T * .42) * .012;
+    head.rotation.y = Math.sin(T * .27) * .28 + Math.sin(T * .11) * .14; head.rotation.x = Math.sin(T * .33) * .045; }
+
+  const span = 34 * Math.max(camera.aspect, 1) + 40;
+  flock.forEach(f => {
+    const x = ((T * 4.2 + f.ox + 60) % span + span) % span - span / 2;
+    f.b.position.set(x, 17 + f.oy + Math.sin(T * .5 + f.ph) * 1.2, -28 - f.oz);
+    f.b.scale.setScalar(f.s);
+    const glide = smooth(Math.sin(T * .45 + f.ph), .35, .75), a = T * f.f + f.ph, amp = 1 - glide * .88;
+    f.wings.forEach(([i, o]) => { i.rotation.z = Math.sin(a) * .65 * amp + .1; o.rotation.z = Math.sin(a - 1.1) * .6 * amp - .05; });
+    f.b.rotation.set(Math.cos(T * .5 + f.ph) * -.09, Math.PI / 2 + Math.sin(T * .3 + f.ph) * .12, Math.sin(T * .4 + f.ph) * .1);
+    f.b.position.y -= Math.sin(a) * .09 * amp;
+  });
+
+  const shown = Math.round(fallN * n.leaf);
+  fall.count = shown;
+  for (let i = 0; i < shown; i++) {
+    const l = leaves[i];
+    l.y -= dt * l.v * (1 + .5 * Math.sin(T * 2.3 + l.p));
+    l.x += dt * (gustU.value * .8 + Math.sin(T * 1.4 + l.p) * 1.2);
+    if (l.y < -3 || l.x > 25) { l.y = 18 + Math.random() * 8; l.x = Math.random() * 46 - 27; }
+    place(fall, i, l.x, l.y, l.z, l.s, l.s, T * .9 * l.v + l.p, Math.sin(T * 2.1 + l.p) * 1.1, Math.cos(T * 1.6 + l.p) * .9);
+  }
+  fall.instanceMatrix.needsUpdate = true;
+  renderer.render(scene, camera);
+}
+if (still) { frame(0); addEventListener("scroll", () => frame(last), { passive: true }); }
+else renderer.setAnimationLoop(frame);
+</script>
+  <script>document.addEventListener("DOMContentLoaded",()=>{
+const list=document.querySelector(".cert-list"),cards=[...list.querySelectorAll(".cert-item")],n=cards.length,half=n/2;
+let cur=0,pos=0,startX=null,swiped=false;const last=[];
+const stepSize=()=>Math.min(list.clientWidth*.3,250);
+/* shortest way around the ring, so the last card flows into the first */
+const wrap=v=>((v+half)%n+n)%n-half;
+const place=(c,d)=>{const step=stepSize(),a=Math.abs(d),s=Math.sign(d);
+const x=s*(a<=1?a*step:step+(a-1)*step*.55),o=a<=2?1-a*.18:Math.max(0,.64*(3-a));
+c.style.transform=`translateX(-50%) translate3d(${x}px,0,${-a*110}px) rotateY(${-Math.max(-1,Math.min(1,d))*24}deg)`;
+c.style.zIndex=100-Math.round(a*10);c.style.opacity=o;c.style.visibility=o>.01?"visible":"hidden";};
+const show=()=>{cards.forEach((c,i)=>{let d=wrap(i-pos);const p=last[i];
+if(p!==undefined){if(Math.abs(Math.abs(d)-half)<.001&&p>0)d=half;
+ if(Math.abs(d-p)>half){const from=d-wrap(d-p);c.style.transition="none";place(c,from);c.offsetWidth;c.style.transition="";}}
+place(c,d);last[i]=d;c.classList.toggle("front",Math.abs(d)<.5);});};
+const go=t=>{pos=t;cur=(Math.round(t)%n+n)%n;show();};
+const nav=document.createElement("div");nav.className="flow-nav";nav.innerHTML='<button type="button" aria-label="Previous certificate"><i class="fa-solid fa-chevron-left"></i></button><button type="button" aria-label="Next certificate"><i class="fa-solid fa-chevron-right"></i></button>';
+list.after(nav);[...nav.children].forEach((b,i)=>b.onclick=()=>go(Math.round(pos)+(i?1:-1)));
+const goCard=i=>go(Math.round(pos+wrap(i-pos)));
+cards.forEach((c,i)=>{c.addEventListener("click",e=>{if(swiped||i!==cur){e.preventDefault();if(!swiped)goCard(i);}});c.addEventListener("focus",()=>{if(c.matches(":focus-visible"))goCard(i);});c.draggable=false;});
+/* cards follow the finger or mouse, then glide to the nearest one */
+let from=0,dx=0,frame=0;
+list.addEventListener("pointerdown",e=>{if(e.button)return;startX=e.clientX;from=pos;dx=0;swiped=false;});
+addEventListener("pointermove",e=>{if(startX===null)return;dx=e.clientX-startX;if(!swiped&&Math.abs(dx)<8)return;swiped=true;list.classList.add("dragging");
+if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(startX===null)return;pos=from-dx/stepSize();show();});});
+const end=()=>{if(startX===null)return;startX=null;list.classList.remove("dragging");if(!swiped)return;
+let t=Math.round(from-dx/stepSize());if(t===Math.round(from)&&Math.abs(dx)>40)t+=dx<0?1:-1;go(t);};
+addEventListener("pointerup",end);addEventListener("pointercancel",end);
+addEventListener("resize",show);show();});
+</script>
 </body>
 </html>
